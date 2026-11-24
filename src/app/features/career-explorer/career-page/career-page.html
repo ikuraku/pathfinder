@@ -1,0 +1,93 @@
+<div class="w-full space-y-6">
+  <div class="pf-fade-up">
+    <h1 class="text-3xl font-bold">Career Explorer</h1>
+    <p class="text-sm text-pf-muted">Careers ranked by how well they match your skills and interests.</p>
+  </div>
+
+  @if (hasNoData()) {
+  <p class="rounded-xl bg-pf-blue-light px-4 py-3 text-sm text-pf-blue">
+    💡 Add skills on the Skills page and set your interests to get meaningful scores.
+  </p>
+  }
+
+  <div class="space-y-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+    <div class="grid gap-3 md:grid-cols-3">
+      <input type="text" [formControl]="searchControl" placeholder="Search a career or a skill..."
+        class="rounded-xl border border-slate-200 px-4 py-2 text-sm outline-none focus:border-pf-blue md:col-span-2" />
+      <select [value]="domain()" (change)="domain.set($any($event.target).value)"
+        class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none">
+        <option value="all">All domains</option>
+        @for (d of domains(); track d) { <option [value]="d">{{ d }}</option> }
+      </select>
+    </div>
+    <label class="flex cursor-pointer items-center gap-2 text-sm font-medium">
+      <input type="checkbox" [checked]="onlyFavorites()" (change)="onlyFavorites.set($any($event.target).checked)"
+        class="size-4 accent-pf-blue" />
+      Favorites only
+    </label>
+  </div>
+
+  <p class="text-sm text-pf-muted">{{ results().length }} careers</p>
+
+  @if (results().length === 0) {
+  <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-8 text-center">
+    <p class="font-semibold">No career matches these filters</p>
+  </div>
+  } @else {
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    @for (m of results(); track m.career.id) {
+    <app-career-card [match]="m" [favorite]="isFavorite(m.career.id)" (toggleFavorite)="toggleFavorite(m.career.id)"
+      (open)="selected.set(m)" />
+    }
+  </div>
+  }
+</div>
+
+@if (selected(); as m) {
+<app-career-details [match]="m" (closed)="selected.set(null)" (chosen)="choose(m)" />
+}
+<!-- career-page.html, après la grille du catalogue -->
+<section class="space-y-3">
+  <h2 class="text-lg font-bold">
+    Suggested by ESCO
+    <span class="text-sm font-normal text-pf-muted">· based on your skills and interests</span>
+  </h2>
+
+  @if (escoMatches() === null) {
+    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      @for (n of [1, 2, 3]; track n) {
+        <div class="h-32 animate-pulse rounded-2xl bg-white ring-1 ring-slate-100"></div>
+      }
+    </div>
+  } @else if (escoMatches()!.length === 0) {
+    <p class="rounded-xl bg-pf-yellow-light px-4 py-3 text-sm text-amber-800">
+      No ESCO suggestion (add skills or interests, or the ESCO service is unavailable).
+    </p>
+  } @else {
+    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      @for (m of escoMatches()!; track m.uri) {
+        <article class="flex flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-bold leading-snug">{{ m.title }}</h3>
+            <span class="rounded-full px-2.5 py-0.5 text-xs font-bold" [appMatchLevelColor]="m.score">
+              {{ m.score | matchPercentage }}
+            </span>
+          </div>
+          @if (m.matchedSkills.length) {
+            <p class="mt-2 text-xs text-pf-muted">
+              Matches your skills: <b class="text-pf-text">{{ m.matchedSkills.join(', ') }}</b>
+            </p>
+          }
+          @if (m.missingSkills.length) {
+            <p class="mt-1 text-xs text-pf-muted">To learn: {{ m.missingSkills.slice(0, 4).join(', ') }}…</p>
+          }
+          <button type="button" (click)="chooseEsco(m)"
+                  class="mt-auto pt-3 text-left text-sm font-semibold text-pf-blue hover:underline">
+            Choose this career →
+          </button>
+        </article>
+      }
+    </div>
+  }
+  <p class="text-[11px] text-pf-muted">Source: ESCO (European Commission). Scores are indicative.</p>
+</section>

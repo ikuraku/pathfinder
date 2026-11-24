@@ -1,0 +1,68 @@
+<div class="w-full space-y-6">
+  <div class="pf-fade-up">
+    <h1 class="text-3xl font-bold">Skill Gap Analyzer</h1>
+    <p class="text-sm text-pf-muted">Compare your skills with what your target career requires.</p>
+  </div>
+
+  @if (current(); as m) {
+  <div class="flex items-center gap-4 rounded-3xl bg-gradient-to-r from-pf-blue to-sky-500 p-5 text-white">
+    <div class="flex size-14 items-center justify-center rounded-2xl bg-white text-3xl">{{ m.career.emoji }}</div>
+    <div class="flex-1">
+      <p class="text-xs font-semibold uppercase tracking-wide text-white/80">Target career</p>
+      <h2 class="text-xl font-bold">{{ m.career.title }}</h2>
+    </div>
+    <span class="rounded-full px-3 py-1 text-sm font-bold" [appMatchLevelColor]="m.score">
+      {{ m.score | matchPercentage }}
+    </span>
+    <a routerLink="/careers"
+      class="rounded-full border border-white/60 px-4 py-1.5 text-sm font-semibold hover:bg-white/20">Change</a>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-3">
+    <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+      <h3 class="font-bold text-pf-orange">✗ Missing ({{ missing().length }})</h3>
+      <ul class="mt-3 space-y-2 text-sm">
+        @for (g of missing(); track g.skillId) {
+        <li class="flex justify-between"><span>{{ g.name }}</span>
+          <span class="text-xs text-pf-muted">need {{ levelLabels[g.required] }}</span>
+        </li>
+        } @empty { <li class="text-pf-muted">Nothing missing 🎉</li> }
+      </ul>
+    </section>
+
+    <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+      <h3 class="font-bold text-amber-700">↑ To improve ({{ improve().length }})</h3>
+      <ul class="mt-3 space-y-2 text-sm">
+        @for (g of improve(); track g.skillId) {
+        <li class="flex justify-between"><span>{{ g.name }}</span>
+          <span class="text-xs text-pf-muted">{{ levelLabels[g.current] }} → {{ levelLabels[g.required] }}</span>
+        </li>
+        } @empty { <li class="text-pf-muted">Nothing to improve</li> }
+      </ul>
+    </section>
+
+    <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+      <h3 class="font-bold text-pf-green">✓ Mastered ({{ mastered().length }})</h3>
+      <ul class="mt-3 space-y-2 text-sm">
+        @for (g of mastered(); track g.skillId) {
+        <li>{{ g.name }}</li>
+        } @empty { <li class="text-pf-muted">No mastered skill yet</li> }
+      </ul>
+    </section>
+  </div>
+
+  <p class="text-xs text-pf-muted">
+    Take a skill test on the <a routerLink="/skills" class="font-semibold text-pf-blue hover:underline">Skills page</a>
+    to raise a level: this page updates automatically.
+  </p>
+  } @else {
+  <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-8 text-center">
+    <p class="font-semibold">No target career chosen yet</p>
+    <p class="mt-1 text-sm text-pf-muted">Pick a career in the Career Explorer to see your skill gaps.</p>
+    <a routerLink="/careers"
+      class="mt-4 inline-block rounded-full bg-pf-blue px-5 py-2 text-sm font-semibold text-white hover:bg-pf-blue-dark">
+      Explore careers →
+    </a>
+  </div>
+  }
+</div>

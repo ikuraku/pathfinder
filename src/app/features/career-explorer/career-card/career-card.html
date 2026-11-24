@@ -1,0 +1,43 @@
+<article class="flex h-full flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-md">
+  <div class="flex items-start gap-3">
+    <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-pf-blue-light text-2xl">
+      {{ match().career.emoji }}
+    </div>
+    <div class="min-w-0 flex-1">
+      <h3 class="font-bold leading-snug">{{ match().career.title }}</h3>
+      <p class="text-xs text-pf-muted">{{ match().career.domain }}</p>
+    </div>
+    <button type="button" (click)="toggleFavorite.emit()"
+            [attr.aria-label]="favorite() ? 'Remove from favorites' : 'Add to favorites'"
+            class="rounded-full p-1.5 text-xl leading-none transition hover:bg-pf-yellow-light"
+            [class]="favorite() ? 'text-amber-500' : 'text-slate-300'">
+      {{ favorite() ? '★' : '☆' }}
+    </button>
+  </div>
+
+  <div class="mt-4 flex items-center gap-3">
+    <div class="h-2 flex-1 rounded-full bg-slate-100">
+      <div class="pf-grow h-2 rounded-full bg-pf-blue" [style.width.%]="match().score"></div>
+    </div>
+    <span class="rounded-full px-2.5 py-0.5 text-xs font-bold"
+          [appMatchLevelColor]="match().score">{{ match().score | matchPercentage }}</span>
+  </div>
+
+  <p class="mt-3 line-clamp-2 text-sm text-pf-muted">{{ match().career.description }}</p>
+
+  <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+    <span class="rounded-full bg-pf-green-light px-2 py-0.5 text-pf-green">✓ {{ count('mastered') }} mastered</span>
+    <span class="rounded-full bg-pf-yellow-light px-2 py-0.5 text-amber-700">↑ {{ count('improve') }} to improve</span>
+    <span class="rounded-full bg-pf-orange-light px-2 py-0.5 text-pf-orange">✗ {{ count('missing') }} missing</span>
+    @if (match().interestMatch) {
+      <span class="rounded-full bg-pf-blue-light px-2 py-0.5 text-pf-blue">❤ Matches your interests</span>
+    }
+  </div>
+
+  <div class="mt-auto pt-4">
+    <button type="button" (click)="open.emit()"
+            class="w-full rounded-full border border-pf-blue px-4 py-1.5 text-sm font-semibold text-pf-blue hover:bg-pf-blue-light">
+      View details & skill gap
+    </button>
+  </div>
+</article>

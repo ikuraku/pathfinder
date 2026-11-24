@@ -1,0 +1,78 @@
+<!-- career-details.html -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" (click)="close()">
+  <div class="pf-pop max-h-[92vh] w-full max-w-2xl overflow-auto rounded-3xl bg-white shadow-2xl"
+       (click)="$event.stopPropagation()">
+
+    <div class="flex items-center gap-4 bg-gradient-to-r from-pf-blue to-sky-500 p-5 text-white">
+      <div class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow">
+        {{ match().career.emoji }}
+      </div>
+      <div class="flex-1">
+        <p class="text-xs font-semibold uppercase tracking-wide text-white/80">{{ match().career.domain }}</p>
+        <h3 class="text-xl font-bold leading-tight">{{ match().career.title }}</h3>
+      </div>
+      <span class="rounded-full px-3 py-1 text-sm font-bold" [appMatchLevelColor]="match().score">
+        {{ match().score | matchPercentage }}
+      </span>
+      <button type="button" (click)="close()" aria-label="Close"
+              class="rounded-full p-2 text-xl leading-none hover:bg-white/20">✕</button>
+    </div>
+
+    <div class="space-y-5 p-6">
+      <section>
+  <p class="text-sm">{{ escoOccupation()?.description ?? match().career.description }}</p>
+  @if (escoOccupation(); as esco) {
+    <p class="mt-1 text-[11px] text-pf-muted">Source: ESCO (European Commission)</p>
+    @if (esco.essentialSkills.length) {
+      <h4 class="mt-4 text-sm font-bold uppercase tracking-wide text-pf-muted">Official ESCO essential skills</h4>
+      <div class="mt-2 flex flex-wrap gap-1.5">
+        @for (s of esco.essentialSkills.slice(0, 12); track s) {
+          <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium">{{ s }}</span>
+        }
+      </div>
+    }
+  }
+</section>
+
+      <section>
+        <h4 class="text-sm font-bold uppercase tracking-wide text-pf-muted">Skill gap analysis</h4>
+        <ul class="mt-3 space-y-3">
+          @for (gap of match().gaps; track gap.skillId) {
+            <li>
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-semibold">
+                  {{ gap.name }}
+                  @if (gap.status === 'mastered') { <span class="text-pf-green">✓</span> }
+                </span>
+                <span class="text-xs text-pf-muted">
+                  {{ label(gap.current) }} → required: {{ label(gap.required) }}
+                </span>
+              </div>
+              <div class="relative mt-1 h-2 rounded-full bg-slate-100">
+                <div class="pf-grow h-2 rounded-full" [class]="statusStyle(gap)" [style.width.%]="percent(gap.current)"></div>
+                <!-- repère du niveau requis -->
+                <div class="absolute -top-0.5 h-3 w-0.5 bg-pf-text/60" [style.left.%]="percent(gap.required)"></div>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <p class="text-xs text-pf-muted">
+        This score is a recommendation based on your declared and verified skills. It is not a prediction:
+        you stay free to choose your path.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+        <button type="button" (click)="chosen.emit()"
+                class="rounded-full bg-pf-blue px-6 py-2.5 font-semibold text-white shadow hover:bg-pf-blue-dark">
+          Choose this career →
+        </button>
+        <button type="button" (click)="close()"
+                class="rounded-full border border-slate-300 px-6 py-2.5 font-semibold text-pf-muted hover:bg-slate-50">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

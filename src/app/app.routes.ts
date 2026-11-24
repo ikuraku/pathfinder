@@ -5,7 +5,8 @@ import { DashboardPage } from './features/dashboard/dashboard-page/dashboard-pag
 import { ProfilePage } from './features/profile/profile-page/profile-page';
 import { SkillsManagement } from './features/profile/skills-management/skills-management';
 import { PreferencesPage } from './features/profile/preferences-page/preferences-page';
-
+import { CareerPage } from './features/career-explorer/career-page/career-page';
+import { SkillGapPage } from './features/career-explorer/skill-gap-page/skill-gap-page';
 export const routes: Routes = [
   // Public home page (no sidebar)
   { path: '', pathMatch: 'full', component: LandingPage },
@@ -19,6 +20,8 @@ export const routes: Routes = [
       { path: 'profile', component: ProfilePage },
       { path: 'skills', component: SkillsManagement },
       { path: 'preferences', component: PreferencesPage },
+      { path: 'careers', component: CareerPage },
+      { path: 'skill-gap', component: SkillGapPage },
     ],
   },
 

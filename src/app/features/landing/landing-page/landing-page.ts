@@ -52,46 +52,47 @@ export class LandingPage {
     link?: string;
     color: string;
   }[] = [
-    {
-      icon: 'user',
-      title: 'Smart Profile',
-      text: 'Build your professional profile: university, level, experience, links and career goal, with your own photo.',
-      link: '/profile',
-      color: 'bg-pf-blue-light text-pf-blue',
-    },
-    {
-      icon: 'grid',
-      title: 'Skills & Level Tests',
-      text: `Choose among ${SKILL_CATALOG.length}+ skills and take a 10-question test to get a verified level.`,
-      link: '/skills',
-      color: 'bg-pf-green-light text-pf-green',
-    },
-    {
-      icon: 'search',
-      title: 'Internship Finder',
-      text: 'Search LinkedIn, Welcome to the Jungle and more with your preferences, and browse live offers with a match score.',
-      link: '/preferences',
-      color: 'bg-pf-orange-light text-pf-orange',
-    },
-    {
-      icon: 'target',
-      title: 'Career Explorer',
-      text: 'Discover the careers that fit your profile and see your compatibility for each one.',
-      color: 'bg-pf-yellow-light text-amber-600',
-    },
-    {
-      icon: 'chart',
-      title: 'Skill Gap Analyzer',
-      text: 'Compare your skills with the ones your target career requires and see what to improve.',
-      color: 'bg-pf-blue-light text-pf-blue',
-    },
-    {
-      icon: 'map',
-      title: 'Learning Roadmap',
-      text: 'Follow a step-by-step plan with resources, goals and progress tracking.',
-      color: 'bg-pf-green-light text-pf-green',
-    },
-  ];
+      {
+        icon: 'user',
+        title: 'Smart Profile',
+        text: 'Build your professional profile: university, level, experience, links and career goal, with your own photo.',
+        link: '/profile',
+        color: 'bg-pf-blue-light text-pf-blue',
+      },
+      {
+        icon: 'grid',
+        title: 'Skills & Level Tests',
+        text: `Choose among ${SKILL_CATALOG.length}+ skills and take a 10-question test to get a verified level.`,
+        link: '/skills',
+        color: 'bg-pf-green-light text-pf-green',
+      },
+      {
+        icon: 'search',
+        title: 'Internship Finder',
+        text: 'Search LinkedIn, Welcome to the Jungle and more with your preferences, and browse live offers with a match score.',
+        link: '/preferences',
+        color: 'bg-pf-orange-light text-pf-orange',
+      },
+      {
+        icon: 'target',
+        title: 'Career Explorer',
+        text: 'Discover the careers that fit your profile and see your compatibility for each one.',
+        link: '/careers',   
+        color: 'bg-pf-yellow-light text-amber-600',
+      },
+      {
+        icon: 'chart',
+        title: 'Skill Gap Analyzer',
+        text: 'Compare your skills with the ones your target career requires and see what to improve.',
+        color: 'bg-pf-blue-light text-pf-blue',
+      },
+      {
+        icon: 'map',
+        title: 'Learning Roadmap',
+        text: 'Follow a step-by-step plan with resources, goals and progress tracking.',
+        color: 'bg-pf-green-light text-pf-green',
+      },
+    ];
 
   steps = [
     {

@@ -14,7 +14,7 @@ export class Sidebar {
     { label: 'My Profile', icon: 'user', route: '/profile' },
     { label: 'Skills', icon: 'grid', route: '/skills' },
     { label: 'Preferences', icon: 'settings', route: '/preferences' },
-    { label: 'Career Explorer', icon: 'search', route: null },
+    { label: 'Career Explorer', icon: 'search', route: '/careers'},
     { label: 'My Roadmap', icon: 'map', route: null },
     { label: 'Skill Gap Analyzer', icon: 'chart', route: null },
     { label: 'Progress Tracker', icon: 'target', route: null },
