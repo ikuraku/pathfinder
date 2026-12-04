@@ -28,10 +28,14 @@
 
   <div class="mt-auto flex flex-col gap-0.5 border-t border-slate-200 pt-3">
     @for (item of bottomMenu; track item.label) {
-      <span class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-sm text-pf-muted [&_svg]:size-5">
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="bg-pf-blue! text-white! shadow"
+        class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-pf-text transition hover:bg-pf-blue-light [&_svg]:size-5"
+      >
         <app-icon [name]="item.icon" />
         {{ item.label }}
-      </span>
+      </a>
     }
   </div>
 </aside>

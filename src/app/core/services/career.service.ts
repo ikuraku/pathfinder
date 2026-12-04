@@ -6,6 +6,8 @@ import {
 import { CAREER_CATALOG } from '../data/career-catalog';
 import { Career } from '../models/career.model';
 
+import { stripHtml } from '../utils/opportunity.util';
+
 const ESCO = 'https://ec.europa.eu/esco/api';
 
 export interface EscoHit {
@@ -21,6 +23,14 @@ export interface EscoOccupation {
   optionalSkills: string[];
 }
 
+export interface EscoSkillDetail {
+  uri: string;
+  title: string;
+  description: string | null;
+  broaderSkills: string[];
+  relatedOccupations: string[];
+}
+
 // Forme supposée des réponses : à vérifier dans le navigateur
 interface EscoSearch {
   _embedded?: { results?: { uri: string; title: string }[] };
@@ -34,11 +44,22 @@ interface EscoOccupationRaw {
   description?: { en?: { literal?: string } };
   _links?: { hasEssentialSkill?: EscoLink[]; hasOptionalSkill?: EscoLink[] };
 }
+interface EscoSkillRaw {
+  title?: string;
+  prefLabel?: { en?: string };
+  description?: { en?: { literal?: string } };
+  _links?: {
+    broaderSkill?: EscoLink[];
+    isEssentialForOccupation?: EscoLink[];
+    isOptionalForOccupation?: EscoLink[];
+  };
+}
 
 @Injectable({ providedIn: 'root' })
 export class CareerService {
   private http = inject(HttpClient);
   private occupations = new Map<string, Observable<EscoOccupation | null>>();
+  private skillsCache = new Map<string, Observable<EscoSkillDetail | null>>();
 
   getCareers(): Observable<Career[]> {
     return of(CAREER_CATALOG);
@@ -91,6 +112,64 @@ export class CareerService {
       map((hits) => hits.find((h) => h.title.toLowerCase().includes(query)) ?? null),
       switchMap((hit) => (hit ? this.getOccupation(hit.uri) : of(null))),
     );
+  }
+
+  // Recherche de compétences dans ESCO
+  searchSkills(text: string): Observable<EscoHit[]> {
+    return this.http
+      .get<EscoSearch>(`${ESCO}/search`, {
+        params: { text, type: 'skill', language: 'en', limit: '5' },
+      })
+      .pipe(
+        map((res) => (res._embedded?.results ?? []).map((r) => ({ uri: r.uri, title: r.title }))),
+        catchError(() => of([] as EscoHit[])),
+      );
+  }
+
+  // Fiche détaillée d'une compétence ESCO et relations avec les professions
+  getSkillDetails(uri: string): Observable<EscoSkillDetail | null> {
+    if (!this.skillsCache.has(uri)) {
+      this.skillsCache.set(
+        uri,
+        this.http
+          .get<EscoSkillRaw>(`${ESCO}/resource/skill`, {
+            params: { uri, language: 'en' },
+          })
+          .pipe(
+            map((s): EscoSkillDetail => {
+              const rawDesc = s.description?.en?.literal?.trim();
+              const related = [
+                ...(s._links?.isEssentialForOccupation ?? []),
+                ...(s._links?.isOptionalForOccupation ?? []),
+              ]
+                .map((o) => o.title)
+                .filter(Boolean);
+              return {
+                uri,
+                title: s.title ?? s.prefLabel?.en ?? '',
+                description: rawDesc ? stripHtml(rawDesc) : null,
+                broaderSkills: (s._links?.broaderSkill ?? []).map((b) => b.title).slice(0, 4),
+                relatedOccupations: [...new Set(related)].slice(0, 5),
+              };
+            }),
+            catchError(() => of(null)),
+            shareReplay(1),
+          ),
+      );
+    }
+    return this.skillsCache.get(uri)!;
+  }
+
+  // Recherche de certifications / qualifications officielles dans ESCO
+  searchQualifications(text: string): Observable<EscoHit[]> {
+    return this.http
+      .get<EscoSearch>(`${ESCO}/search`, {
+        params: { text, type: 'qualification', language: 'en', limit: '4' },
+      })
+      .pipe(
+        map((res) => (res._embedded?.results ?? []).map((r) => ({ uri: r.uri, title: r.title }))),
+        catchError(() => of([] as EscoHit[])),
+      );
   }
 
   // Découverte dynamique à partir de plusieurs requêtes

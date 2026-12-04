@@ -15,14 +15,11 @@ export class Sidebar {
     { label: 'Skills', icon: 'grid', route: '/skills' },
     { label: 'Preferences', icon: 'settings', route: '/preferences' },
     { label: 'Career Explorer', icon: 'search', route: '/careers'},
-    { label: 'My Roadmap', icon: 'map', route: null },
-    { label: 'Skill Gap Analyzer', icon: 'chart', route: null },
-    { label: 'Progress Tracker', icon: 'target', route: null },
-    { label: 'Settings', icon: 'settings' },
-
+     { label: 'My Roadmap', icon: 'map', route: '/roadmaps' },
+    { label: 'Progress Tracker', icon: 'target', route: '/progress' },
   ];
 
   bottomMenu = [
-    { label: 'Help & Support', icon: 'help' },
+    { label: 'Settings', icon: 'settings', route: '/settings' },
   ];
 }

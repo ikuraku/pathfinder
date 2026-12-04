@@ -74,15 +74,22 @@ export class CareerPage {
   });
   // Personne 3 écoute CareerSelectionService.selection$
   choose(match: MatchResult): void {
-    this.selectionService.selectCareer(toSelection(match));
-    this.selected.set(null);
-    this.router.navigateByUrl('/skill-gap');
-  }
+  const selection = toSelection(match);
+
+  this.selectionService.selectCareer(selection);
+
+  this.selected.set(null);
+
+  this.router.navigateByUrl('/roadmaps', { state: { fromCareerExplorer: true } });
+}
   // career-page.ts
 escoMatches = toSignal(inject(MatchingService).escoMatches$, { initialValue: null });
 
 chooseEsco(m: EscoMatch): void {
-  this.selectionService.selectCareer(escoToSelection(m));
-  this.router.navigateByUrl('/skill-gap');
+  const selection = escoToSelection(m);
+
+  this.selectionService.selectCareer(selection);
+
+  this.router.navigateByUrl('/roadmaps', { state: { fromCareerExplorer: true } });
 }
 }

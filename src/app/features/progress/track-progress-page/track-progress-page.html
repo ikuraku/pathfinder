@@ -1,0 +1,331 @@
+<div class="space-y-7">
+
+  <!-- Header -->
+  <div class="pf-fade-up">
+    <h1 class="text-3xl font-bold text-slate-900">
+      Track Progress
+    </h1>
+    <p class="mt-1 text-sm text-slate-500">
+      Track your learning activities and measure your progress for each career roadmap.
+    </p>
+  </div>
+
+  @if (roadmaps().length === 0) {
+    <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-10 text-center">
+      <div class="text-4xl">🎯</div>
+      <h2 class="mt-3 text-lg font-bold text-slate-900">No roadmaps to track yet</h2>
+      <p class="mt-1 text-sm text-slate-500">
+        Choose a career in Career Explorer to generate a roadmap and start tracking your activities.
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <a
+          routerLink="/careers"
+          class="rounded-xl bg-pf-blue px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90">
+          Explore Careers →
+        </a>
+        <a
+          routerLink="/roadmaps"
+          class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Go to My Roadmaps
+        </a>
+      </div>
+    </div>
+  }
+
+  @else if (selectedRoadmap(); as roadmap) {
+    <!-- Roadmap Selector -->
+    <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Select Roadmap
+          </p>
+          <p class="mt-0.5 text-sm text-slate-600">
+            Switch between your saved career roadmaps to track each one independently.
+          </p>
+        </div>
+
+        <select
+          #roadmapSelect
+          aria-label="Select roadmap"
+          [value]="roadmap.id"
+          (change)="selectRoadmap(roadmapSelect.value)"
+          class="min-w-60 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-pf-blue">
+          @for (item of roadmaps(); track item.id) {
+            <option [value]="item.id">
+              {{ item.careerName }} ({{ item.progress }}%)
+            </option>
+          }
+        </select>
+      </div>
+
+      @if (roadmaps().length > 1) {
+        <div class="mt-4 flex flex-wrap gap-2">
+          @for (item of roadmaps(); track item.id) {
+            <button
+              type="button"
+              (click)="selectRoadmap(item.id)"
+              class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition"
+              [class]="item.id === roadmap.id
+                ? 'bg-pf-blue text-white shadow-sm'
+                : 'bg-slate-100 text-slate-700 hover:bg-pf-blue-light'">
+              {{ item.careerName }} · {{ item.progress }}%
+            </button>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Summary Card -->
+    @if (summary(); as sum) {
+      <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-xl font-bold text-slate-900">{{ roadmap.careerName }}</h2>
+              @if (roadmap.careerDomain) {
+                <span class="rounded-full bg-pf-blue-light px-3 py-0.5 text-xs font-semibold text-pf-blue">
+                  {{ roadmap.careerDomain }}
+                </span>
+              }
+              <span
+                class="rounded-full px-3 py-0.5 text-xs font-semibold"
+                [class]="statusBadgeClass(roadmapStatus())">
+                {{ statusLabel(roadmapStatus()) }}
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-slate-500">
+              {{ sum.totalSkills }} skills in roadmap · {{ sum.completedActivities }} of {{ sum.totalActivities }} activities completed
+            </p>
+          </div>
+
+          <a
+            [routerLink]="['/roadmaps', roadmap.id]"
+            class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            Open in My Roadmap →
+          </a>
+        </div>
+
+        <div class="mt-5 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-xl bg-slate-50 p-4">
+            <p class="text-xs text-slate-500">Skills Completed</p>
+            <p class="mt-1 text-2xl font-bold text-green-600">
+              {{ sum.completedSkills }} / {{ sum.totalSkills }}
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 p-4">
+            <p class="text-xs text-slate-500">Activities Completed</p>
+            <p class="mt-1 text-2xl font-bold text-slate-900">
+              {{ sum.completedActivities }} / {{ sum.totalActivities }}
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 p-4">
+            <p class="text-xs text-slate-500">Global Progress</p>
+            <p class="mt-1 text-2xl font-bold text-pf-blue">
+              {{ sum.overallProgress }}%
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="mb-2 flex justify-between text-sm">
+            <span class="text-slate-500">Global roadmap progression</span>
+            <strong>{{ sum.overallProgress }}%</strong>
+          </div>
+          <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+            <div
+              class="h-full rounded-full bg-green-500 transition-all duration-300"
+              [style.width.%]="sum.overallProgress">
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- Filters -->
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500">Status:</span>
+        @for (st of statusOptions; track st.key) {
+          <button
+            type="button"
+            (click)="skillStatusFilter.set(st.key)"
+            class="rounded-full px-3 py-1 text-xs font-semibold transition"
+            [class]="skillStatusFilter() === st.key
+              ? 'bg-pf-blue text-white'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'">
+            {{ st.label }}
+          </button>
+        }
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500">Activities:</span>
+        @for (cat of categoryOptions; track cat.key) {
+          <button
+            type="button"
+            (click)="categoryFilter.set(cat.key)"
+            class="rounded-full px-3 py-1 text-xs font-semibold transition"
+            [class]="categoryFilter() === cat.key
+              ? 'bg-slate-900 text-white'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'">
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Skills Tracking Cards -->
+    @if (roadmap.skills.length === 0) {
+      <div class="rounded-2xl border-2 border-dashed border-green-200 bg-white p-8 text-center">
+        <div class="text-3xl">🎉</div>
+        <h3 class="mt-2 font-bold text-slate-900">All career skills are already mastered!</h3>
+        <p class="mt-1 text-sm text-slate-500">
+          No pending skills remain for {{ roadmap.careerName }}.
+        </p>
+      </div>
+    } @else if (visibleSkills().length === 0) {
+      <div class="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+        No skills match the selected status filter.
+      </div>
+    } @else {
+      <div class="grid gap-5 lg:grid-cols-2">
+        @for (skill of visibleSkills(); track skill.id) {
+          <article
+            class="flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 transition"
+            [class]="skill.status === 'completed'
+              ? 'ring-green-200 bg-green-50/20'
+              : 'ring-slate-100'">
+
+            <!-- Skill Header -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-slate-100">
+                  @if (catalogEntry(skill); as cat) {
+                    <app-skill-logo
+                      [name]="skill.name"
+                      [logo]="cat.logo"
+                      [variant]="cat.variant"
+                      [emoji]="cat.emoji"
+                      size="sm" />
+                  } @else {
+                    <span class="text-lg">📘</span>
+                  }
+                </div>
+
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-bold text-slate-900">{{ skill.name }}</h3>
+                    @if (skill.status === 'completed') {
+                      <span
+                        class="inline-flex items-center gap-1 rounded-full bg-green-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                        ✓ Done
+                      </span>
+                    }
+                  </div>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    {{ completedSkillActivitiesCount(skill) }} / {{ allSkillActivitiesCount(skill) }} activities completed
+                  </p>
+                </div>
+              </div>
+
+              <span
+                class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold"
+                [class]="statusBadgeClass(skill.status)">
+                {{ statusLabel(skill.status) }}
+              </span>
+            </div>
+
+            <!-- Individual Skill Progress Bar -->
+            <div class="mt-4">
+              <div class="mb-1.5 flex justify-between text-xs">
+                <span class="text-slate-500">Skill progression</span>
+                <strong>{{ skill.progress }}%</strong>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div
+                  class="h-full rounded-full bg-green-500 transition-all duration-300"
+                  [style.width.%]="skill.progress">
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Todo List -->
+            <div class="mt-5 flex-1">
+              <p class="mb-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Activities Todo List
+              </p>
+
+              @if (allSkillActivitiesCount(skill) === 0) {
+                <div class="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-500">
+                  No activities available for this skill yet.
+                  <a
+                    [routerLink]="['/roadmaps', roadmap.id]"
+                    class="ml-1 font-semibold text-pf-blue hover:underline">
+                    Refresh resources in My Roadmap →
+                  </a>
+                </div>
+              } @else if (activitiesForSkill(skill).length === 0) {
+                <p class="rounded-xl bg-slate-50 p-3 text-xs text-slate-500">
+                  No activities in the selected category for {{ skill.name }}.
+                </p>
+              } @else {
+                <ul class="max-h-80 space-y-2 overflow-y-auto pr-1">
+                  @for (activity of activitiesForSkill(skill); track activity.category + ':' + activity.id) {
+                    <li class="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 transition hover:bg-white">
+                      <input
+                        type="checkbox"
+                        [checked]="activity.completed"
+                        (change)="toggleActivity(roadmap.id, skill.id, activity.category, activity.id)"
+                        [attr.aria-label]="'Toggle ' + activity.title"
+                        class="mt-0.5 size-4 shrink-0 cursor-pointer accent-green-600" />
+
+                      <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span
+                            class="rounded px-2 py-0.5 text-[10px] font-semibold"
+                            [class]="categoryBadgeClass(activity.category)">
+                            {{ categoryLabel(activity.category) }}
+                          </span>
+                          @if (activity.source) {
+                            <span class="text-[10px] font-medium text-slate-500">
+                              {{ activity.source }}
+                            </span>
+                          }
+                        </div>
+
+                        <p
+                          class="mt-1 text-xs font-semibold leading-snug"
+                          [class]="activity.completed ? 'text-slate-400 line-through' : 'text-slate-900'">
+                          {{ activity.title }}
+                        </p>
+
+                        @if (activity.meta) {
+                          <p class="mt-0.5 text-[11px] text-slate-500">{{ activity.meta }}</p>
+                        }
+                      </div>
+
+                      @if (activity.url) {
+                        <a
+                          [href]="activity.url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-pf-blue ring-1 ring-slate-200 hover:bg-pf-blue-light">
+                          Open ↗
+                        </a>
+                      }
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+
+          </article>
+        }
+      </div>
+    }
+  }
+
+</div>

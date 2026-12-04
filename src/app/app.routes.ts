@@ -7,6 +7,9 @@ import { SkillsManagement } from './features/profile/skills-management/skills-ma
 import { PreferencesPage } from './features/profile/preferences-page/preferences-page';
 import { CareerPage } from './features/career-explorer/career-page/career-page';
 import { SkillGapPage } from './features/career-explorer/skill-gap-page/skill-gap-page';
+import { RoadmapPage } from './features/roadmaps/roadmap-page';
+import { TrackProgressPage } from './features/progress/track-progress-page/track-progress-page';
+import { SettingsPage } from './features/settings/settings-page/settings-page';
 export const routes: Routes = [
   // Public home page (no sidebar)
   { path: '', pathMatch: 'full', component: LandingPage },
@@ -22,6 +25,11 @@ export const routes: Routes = [
       { path: 'preferences', component: PreferencesPage },
       { path: 'careers', component: CareerPage },
       { path: 'skill-gap', component: SkillGapPage },
+      { path: 'roadmaps', component: RoadmapPage },
+      { path: 'roadmaps/:id', component: RoadmapPage },
+      { path: 'progress', component: TrackProgressPage },
+      { path: 'progress/:id', component: TrackProgressPage },
+      { path: 'settings', component: SettingsPage },
     ],
   },
 

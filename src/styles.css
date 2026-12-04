@@ -35,6 +35,89 @@ body {
   background-color: var(--color-pf-bg);
   color: var(--color-pf-text);
   font-family: "Poppins", "Inter", system-ui, sans-serif;
-  @keyframes pf-float { 50% { transform: translateY(-8px); } }
-  .pf-float { animation: pf-float 4s ease-in-out infinite; }
-}/* You can add global styles to this file, and also import other style files */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@keyframes pf-float { 50% { transform: translateY(-8px); } }
+.pf-float { animation: pf-float 4s ease-in-out infinite; }
+
+/* Night Mode (Dark Theme) */
+html.pf-dark {
+  color-scheme: dark;
+  --color-pf-bg: #0f172a;
+  --color-pf-text: #e2e8f0;
+  --color-pf-muted: #94a3b8;
+  --color-pf-blue-light: #1e293b;
+  --color-pf-green-light: #052e16;
+  --color-pf-orange-light: #431407;
+  --color-pf-yellow-light: #422006;
+}
+
+html.pf-dark body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+html.pf-dark aside,
+html.pf-dark .bg-white {
+  background-color: #111827 !important;
+  color: #e2e8f0;
+}
+
+html.pf-dark .bg-slate-50,
+html.pf-dark .bg-slate-50\/70,
+html.pf-dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+html.pf-dark .bg-pf-bg {
+  background-color: #0f172a !important;
+}
+
+html.pf-dark .text-slate-900,
+html.pf-dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .text-slate-700,
+html.pf-dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.pf-dark .text-slate-500,
+html.pf-dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.pf-dark .border-slate-200,
+html.pf-dark .border-slate-100,
+html.pf-dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+html.pf-dark .ring-slate-100,
+html.pf-dark .ring-slate-200 {
+  --tw-ring-color: #334155 !important;
+}
+
+html.pf-dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.pf-dark select,
+html.pf-dark textarea {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+html.pf-dark .hover\:bg-slate-50:hover,
+html.pf-dark .hover\:bg-slate-200:hover {
+  background-color: #1e293b !important;
+}
+
+/* Reduced Motion */
+html.pf-reduce-motion *,
+html.pf-reduce-motion *::before,
+html.pf-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
