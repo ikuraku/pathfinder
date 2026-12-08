@@ -1,7 +1,7 @@
-import { MatchPercentage } from './match-percentage.pipe';
+import { MatchPercentagePipe } from './match-percentage.pipe';
 
 describe('MatchPercentage', () => {
   it('should create an instance', () => {
-    expect(new MatchPercentage()).toBeTruthy();
+    expect(new MatchPercentagePipe()).toBeTruthy();
   });
 });

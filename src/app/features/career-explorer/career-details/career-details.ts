@@ -1,4 +1,5 @@
 // features/career-explorer/career-details/career-details.ts
+import { SlicePipe } from '@angular/common';
 import { Component, HostListener, inject, input, output } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
@@ -11,7 +12,7 @@ import { MatchPercentagePipe } from '../../../shared/pipes/match-percentage.pipe
 
 @Component({
   selector: 'app-career-details',
-  imports: [MatchLevelColor, MatchPercentagePipe],
+  imports: [SlicePipe, MatchLevelColor, MatchPercentagePipe],
   templateUrl: './career-details.html',
 })
 export class CareerDetails {

@@ -1,9 +1,11 @@
+import { DatePipe, PercentPipe, SlicePipe, TitleCasePipe } from '@angular/common';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Opportunity } from '../../../core/models/opportunity.model';
 import { MatchInfo } from '../../../core/utils/opportunity.util';
 
 @Component({
   selector: 'app-opportunity-card',
+  imports: [DatePipe, PercentPipe, SlicePipe, TitleCasePipe],
   templateUrl: './opportunity-card.html',
   host: { class: 'block' },
 })

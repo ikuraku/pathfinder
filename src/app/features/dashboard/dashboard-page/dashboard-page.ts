@@ -1,3 +1,4 @@
+import { DatePipe, PercentPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -18,7 +19,7 @@ const RADAR_COLORS = ['#1d5fd1', '#3aa743', '#f7c948', '#f26b38', '#8b5cf6'];
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, DatePipe, PercentPipe],
   templateUrl: './dashboard-page.html',
 })
 export class DashboardPage {
@@ -47,6 +48,7 @@ export class DashboardPage {
   });
 
   roadmaps = this.roadmapService.roadmaps;
+  readonly today = new Date();
 
   userName = computed(() => this.profile()?.fullName.split(' ')[0] || 'Guest');
   hasProfile = computed(() => !!this.profile());

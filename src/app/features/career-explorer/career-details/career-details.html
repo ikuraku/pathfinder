@@ -26,7 +26,7 @@
     @if (esco.essentialSkills.length) {
       <h4 class="mt-4 text-sm font-bold uppercase tracking-wide text-pf-muted">Official ESCO essential skills</h4>
       <div class="mt-2 flex flex-wrap gap-1.5">
-        @for (s of esco.essentialSkills.slice(0, 12); track s) {
+        @for (s of (esco.essentialSkills | slice:0:12); track s) {
           <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium">{{ s }}</span>
         }
       </div>

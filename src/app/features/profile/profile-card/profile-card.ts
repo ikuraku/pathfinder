@@ -1,3 +1,4 @@
+import { TitleCasePipe } from '@angular/common';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { StudyLevel, StudyYear, UserProfile } from '../../../core/models/user-profile.model';
 import { Icon } from '../../../shared/components/icon/icon';
@@ -28,7 +29,7 @@ function toUrl(value?: string): string | null {
 
 @Component({
   selector: 'app-profile-card',
-  imports: [Icon],
+  imports: [Icon, TitleCasePipe],
   templateUrl: './profile-card.html',
 })
 export class ProfileCard {

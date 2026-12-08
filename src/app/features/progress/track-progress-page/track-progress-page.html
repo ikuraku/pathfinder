@@ -95,7 +95,7 @@
               </span>
             </div>
             <p class="mt-1 text-xs text-slate-500">
-              {{ sum.totalSkills }} skills in roadmap · {{ sum.completedActivities }} of {{ sum.totalActivities }} activities completed
+              {{ sum.totalSkills }} skills in roadmap · {{ sum.completedActivities | number }} of {{ sum.totalActivities | number }} activities completed · Updated {{ (roadmap.updatedAt ?? roadmap.createdAt) | date:'mediumDate' }}
             </p>
           </div>
 
@@ -124,7 +124,7 @@
           <div class="rounded-xl bg-slate-50 p-4">
             <p class="text-xs text-slate-500">Global Progress</p>
             <p class="mt-1 text-2xl font-bold text-pf-blue">
-              {{ sum.overallProgress }}%
+              {{ (sum.overallProgress / 100) | percent:'1.0-0' }}
             </p>
           </div>
         </div>
@@ -132,7 +132,7 @@
         <div class="mt-5">
           <div class="mb-2 flex justify-between text-sm">
             <span class="text-slate-500">Global roadmap progression</span>
-            <strong>{{ sum.overallProgress }}%</strong>
+            <strong>{{ (sum.overallProgress / 100) | percent:'1.0-0' }}</strong>
           </div>
           <div class="h-3 overflow-hidden rounded-full bg-slate-100">
             <div
@@ -242,7 +242,7 @@
             <div class="mt-4">
               <div class="mb-1.5 flex justify-between text-xs">
                 <span class="text-slate-500">Skill progression</span>
-                <strong>{{ skill.progress }}%</strong>
+                <strong>{{ (skill.progress / 100) | percent:'1.0-0' }}</strong>
               </div>
               <div class="h-2 overflow-hidden rounded-full bg-slate-100">
                 <div

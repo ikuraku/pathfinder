@@ -7,6 +7,9 @@
     <div class="pointer-events-none absolute -bottom-16 left-1/3 size-48 rounded-full bg-purple-300/30 blur-3xl animate-pulse [animation-delay:1s]"></div>
 
     <div class="relative z-10 max-w-sm">
+      <p class="mb-1 text-[11px] font-semibold uppercase tracking-wide text-pf-blue-dark/70">
+        {{ today | date:'fullDate' }}
+      </p>
       <h1 class="text-2xl font-bold bg-gradient-to-r from-pf-blue-dark via-pf-blue to-purple-600 bg-clip-text text-transparent">
         Hello {{ userName() }} ! <span class="inline-block animate-[wave_1.5s_ease-in-out_infinite]">👋</span>
       </h1>
@@ -47,7 +50,7 @@
         </svg>
         <span class="absolute inset-0 flex items-center justify-center text-xl font-bold"
               [class]="matchSummary().colorClass">
-          {{ profileMatch() }}%
+          {{ (profileMatch() / 100) | percent:'1.0-0' }}
         </span>
       </div>
       <div>
@@ -104,7 +107,7 @@
                 <span class="size-2 shrink-0 rounded-full shadow-sm" [style.background]="s.color"></span>
                 <span class="truncate">{{ s.name }}</span>
               </span>
-              <span class="font-semibold">{{ s.value }}%</span>
+              <span class="font-semibold">{{ (s.value / 100) | percent:'1.0-0' }}</span>
             </li>
           }
         </ul>
@@ -138,7 +141,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <p class="truncate text-sm font-bold">{{ c.title }}</p>
-                <span class="rounded-full px-2 py-0.5 text-[10px] font-bold transition-transform duration-300 group-hover/item:scale-110" [class]="c.badge">{{ c.score }}%</span>
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-bold transition-transform duration-300 group-hover/item:scale-110" [class]="c.badge">{{ (c.score / 100) | percent:'1.0-0' }}</span>
               </div>
               <p class="truncate text-[11px] text-pf-muted">{{ c.label }} · {{ c.tags }}</p>
             </div>
@@ -229,7 +232,7 @@
                   class="transition-all duration-1000 ease-out" />
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center leading-tight">
-          <span class="text-xl font-bold bg-gradient-to-r from-pf-green to-pf-blue bg-clip-text text-transparent">{{ progress() }}%</span>
+          <span class="text-xl font-bold bg-gradient-to-r from-pf-green to-pf-blue bg-clip-text text-transparent">{{ (progress() / 100) | percent:'1.0-0' }}</span>
           <span class="text-[10px] text-pf-muted">{{ progressCaption() }}</span>
         </div>
       </div>
@@ -277,7 +280,7 @@
               <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
                 <div class="h-2 rounded-full transition-all duration-1000 ease-out group-hover/gap:brightness-110" [class]="g.color" [style.width.%]="g.value"></div>
               </div>
-              <span class="w-9 text-right font-semibold tabular-nums">{{ g.value }}%</span>
+              <span class="w-9 text-right font-semibold tabular-nums">{{ (g.value / 100) | percent:'1.0-0' }}</span>
             </div>
           }
         </div>
