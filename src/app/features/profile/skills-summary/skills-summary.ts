@@ -2,8 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { SkillService } from '../../../core/services/skill.service';
+import { DataCatalogService } from '../../../core/services/data-catalog.service';
 import { CatalogSkill, Skill, SkillLevel } from '../../../core/models/skill.model';
-import { SKILL_CATALOG } from '../../../core/data/skill-catalog';
 import { Icon } from '../../../shared/components/icon/icon';
 import { SkillLogo } from '../../../shared/components/skill-logo/skill-logo';
 
@@ -14,6 +14,9 @@ import { SkillLogo } from '../../../shared/components/skill-logo/skill-logo';
 })
 export class SkillsSummary {
   private skillService = inject(SkillService);
+  private catalog = toSignal(inject(DataCatalogService).getSkillCatalog(), {
+    initialValue: [] as CatalogSkill[],
+  });
 
   skills = toSignal(this.skillService.skills$, { initialValue: [] as Skill[] });
 
@@ -25,9 +28,10 @@ export class SkillsSummary {
   );
 
   private findCatalog(skill: Skill): CatalogSkill | undefined {
+    const list = this.catalog();
     return (
-      SKILL_CATALOG.find((c) => c.id === skill.catalogId) ??
-      SKILL_CATALOG.find((c) => c.name.toLowerCase() === skill.name.toLowerCase())
+      list.find((c) => c.id === skill.catalogId) ??
+      list.find((c) => c.name.toLowerCase() === skill.name.toLowerCase())
     );
   }
 

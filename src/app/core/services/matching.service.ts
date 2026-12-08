@@ -4,6 +4,7 @@ import { Observable, combineLatest, map, shareReplay } from 'rxjs';
 import { MatchResult } from '../models/match-result.model';
 import { rankCareers } from '../utils/matching.util';
 import { CareerService } from './career.service';
+import { DataCatalogService } from './data-catalog.service';
 import { PreferenceService } from './preference.service';
 import { SkillService } from './skill.service';
 import {debounceTime, distinctUntilChanged, startWith, switchMap} from 'rxjs/operators';
@@ -14,6 +15,7 @@ import { EscoMatch } from '../models/esco-match';
 @Injectable({ providedIn: 'root' })
 export class MatchingService {
   private careerService = inject(CareerService);
+  private dataCatalog = inject(DataCatalogService);
   private skillService = inject(SkillService);
   private preferenceService = inject(PreferenceService);
 
@@ -22,8 +24,11 @@ export class MatchingService {
     this.careerService.getCareers(),
     this.skillService.skills$,
     this.preferenceService.preferences$,
+    this.dataCatalog.getSkillCatalog(),
   ]).pipe(
-    map(([careers, skills, prefs]) => rankCareers(careers, skills, prefs.interests)),
+    map(([careers, skills, prefs, catalog]) =>
+      rankCareers(careers, skills, prefs.interests, catalog),
+    ),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
   // imports : debounceTime, distinctUntilChanged, startWith, switchMap

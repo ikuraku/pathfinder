@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, forkJoin, map, of } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { Opportunity } from '../models/opportunity.model';
-import { DEMO_OPPORTUNITIES } from '../data/demo-opportunities';
 import { detectType, safeUrl, stripHtml, truncate } from '../utils/opportunity.util';
+import { DataCatalogService } from './data-catalog.service';
 import { StorageService } from './storage.service';
 
 export interface FeedResult {
@@ -44,6 +44,7 @@ const CACHE_TTL = 6 * 60 * 60 * 1000; // 6 hours: these free APIs ask for few ca
 export class OpportunityService {
   private http = inject(HttpClient);
   private storage = inject(StorageService);
+  private dataCatalog = inject(DataCatalogService);
 
   load(forceRefresh = false): Observable<FeedResult> {
     const cached = this.storage.get<{ time: number; items: Opportunity[] }>(CACHE_KEY);
@@ -57,7 +58,7 @@ export class OpportunityService {
       this.fromRemotive('data'),
       this.fromArbeitnow(),
     ]).pipe(
-      map((lists) => {
+      switchMap((lists) => {
         const unique = new Map<string, Opportunity>();
         lists.flat().forEach((job) => unique.set(job.id, job));
         const items = [...unique.values()].sort(
@@ -65,10 +66,12 @@ export class OpportunityService {
         );
 
         if (items.length === 0) {
-          return { items: DEMO_OPPORTUNITIES, live: false };
+          return this.dataCatalog
+            .getDemoOpportunities()
+            .pipe(map((demo) => ({ items: demo, live: false })));
         }
         this.storage.set(CACHE_KEY, { time: Date.now(), items });
-        return { items, live: true };
+        return of({ items, live: true });
       }),
     );
   }

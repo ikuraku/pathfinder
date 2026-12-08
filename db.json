@@ -1,0 +1,5764 @@
+{
+  "careers": [
+    {
+      "id": "ai-engineer",
+      "title": "AI Engineer",
+      "emoji": "🤖",
+      "domain": "Artificial Intelligence",
+      "description": "Designs, trains and deploys machine learning models inside real applications.",
+      "requiredSkills": [
+        {
+          "skillId": "python",
+          "level": 4,
+          "weight": 3,
+          "name": "Python"
+        },
+        {
+          "skillId": "tensorflow",
+          "level": 3,
+          "weight": 3,
+          "name": "TensorFlow"
+        },
+        {
+          "skillId": "pytorch",
+          "level": 3,
+          "weight": 2,
+          "name": "PyTorch"
+        },
+        {
+          "skillId": "pandas",
+          "level": 3,
+          "weight": 2,
+          "name": "Pandas"
+        },
+        {
+          "skillId": "sql",
+          "level": 2,
+          "weight": 2,
+          "name": "SQL"
+        },
+        {
+          "skillId": "docker",
+          "level": 2,
+          "weight": 2,
+          "name": "Docker"
+        },
+        {
+          "skillId": "git",
+          "level": 2,
+          "weight": 1,
+          "name": "Git"
+        },
+        {
+          "skillId": "problem-solving",
+          "level": 3,
+          "weight": 1,
+          "name": "Problem Solving"
+        }
+      ]
+    },
+    {
+      "id": "data-scientist",
+      "title": "Data Scientist",
+      "emoji": "📊",
+      "domain": "Data Science",
+      "description": "Analyses large datasets to extract insights and build predictive models.",
+      "escoQuery": "data scientist",
+      "requiredSkills": [
+        {
+          "skillId": "python",
+          "level": 4,
+          "weight": 3,
+          "name": "Python"
+        },
+        {
+          "skillId": "pandas",
+          "level": 3,
+          "weight": 3,
+          "name": "Pandas"
+        },
+        {
+          "skillId": "sql",
+          "level": 3,
+          "weight": 3,
+          "name": "SQL"
+        },
+        {
+          "skillId": "tensorflow",
+          "level": 2,
+          "weight": 2,
+          "name": "TensorFlow"
+        },
+        {
+          "skillId": "communication",
+          "level": 3,
+          "weight": 1,
+          "name": "Communication"
+        },
+        {
+          "skillId": "critical-thinking",
+          "level": 3,
+          "weight": 1,
+          "name": "Critical Thinking"
+        }
+      ]
+    },
+    {
+      "id": "frontend-developer",
+      "title": "Frontend Developer",
+      "emoji": "🎨",
+      "domain": "Web Development",
+      "description": "Builds the user interfaces of web applications.",
+      "escoQuery": "web developer",
+      "requiredSkills": [
+        {
+          "skillId": "javascript",
+          "level": 4,
+          "weight": 3,
+          "name": "JavaScript"
+        },
+        {
+          "skillId": "typescript",
+          "level": 3,
+          "weight": 2,
+          "name": "TypeScript"
+        },
+        {
+          "skillId": "angular",
+          "level": 3,
+          "weight": 3,
+          "name": "Angular"
+        },
+        {
+          "skillId": "html",
+          "level": 4,
+          "weight": 2,
+          "name": "HTML"
+        },
+        {
+          "skillId": "css",
+          "level": 3,
+          "weight": 2,
+          "name": "CSS"
+        },
+        {
+          "skillId": "git",
+          "level": 2,
+          "weight": 1,
+          "name": "Git"
+        },
+        {
+          "skillId": "figma",
+          "level": 2,
+          "weight": 1,
+          "name": "Figma"
+        }
+      ]
+    },
+    {
+      "id": "backend-developer",
+      "title": "Backend Developer",
+      "emoji": "⚙️",
+      "domain": "Web Development",
+      "description": "Builds APIs, business logic and data layers for applications.",
+      "escoQuery": "software developer",
+      "requiredSkills": [
+        {
+          "skillId": "java",
+          "level": 3,
+          "weight": 3,
+          "name": "Java"
+        },
+        {
+          "skillId": "spring",
+          "level": 3,
+          "weight": 3,
+          "name": "Spring Boot"
+        },
+        {
+          "skillId": "sql",
+          "level": 3,
+          "weight": 2,
+          "name": "SQL"
+        },
+        {
+          "skillId": "postgresql",
+          "level": 2,
+          "weight": 2,
+          "name": "PostgreSQL"
+        },
+        {
+          "skillId": "docker",
+          "level": 2,
+          "weight": 1,
+          "name": "Docker"
+        },
+        {
+          "skillId": "git",
+          "level": 3,
+          "weight": 1,
+          "name": "Git"
+        }
+      ]
+    },
+    {
+      "id": "fullstack-developer",
+      "title": "Full-Stack Developer",
+      "emoji": "🧱",
+      "domain": "Web Development",
+      "description": "Works on both the frontend and the backend of web products.",
+      "escoQuery": "software developer",
+      "requiredSkills": [
+        {
+          "skillId": "javascript",
+          "level": 4,
+          "weight": 3,
+          "name": "JavaScript"
+        },
+        {
+          "skillId": "typescript",
+          "level": 3,
+          "weight": 2,
+          "name": "TypeScript"
+        },
+        {
+          "skillId": "angular",
+          "level": 3,
+          "weight": 2,
+          "name": "Angular"
+        },
+        {
+          "skillId": "nodejs",
+          "level": 3,
+          "weight": 3,
+          "name": "Node.js"
+        },
+        {
+          "skillId": "mongodb",
+          "level": 2,
+          "weight": 2,
+          "name": "MongoDB"
+        },
+        {
+          "skillId": "sql",
+          "level": 2,
+          "weight": 2,
+          "name": "SQL"
+        },
+        {
+          "skillId": "git",
+          "level": 3,
+          "weight": 1,
+          "name": "Git"
+        }
+      ]
+    },
+    {
+      "id": "cloud-engineer",
+      "title": "Cloud Engineer",
+      "emoji": "☁️",
+      "domain": "Cloud Computing",
+      "description": "Designs and operates infrastructure on cloud platforms.",
+      "escoQuery": "cloud architect",
+      "requiredSkills": [
+        {
+          "skillId": "aws",
+          "level": 3,
+          "weight": 3,
+          "name": "AWS"
+        },
+        {
+          "skillId": "linux",
+          "level": 3,
+          "weight": 3,
+          "name": "Linux"
+        },
+        {
+          "skillId": "terraform",
+          "level": 3,
+          "weight": 2,
+          "name": "Terraform"
+        },
+        {
+          "skillId": "docker",
+          "level": 3,
+          "weight": 2,
+          "name": "Docker"
+        },
+        {
+          "skillId": "networking",
+          "level": 2,
+          "weight": 2,
+          "name": "Networking"
+        },
+        {
+          "skillId": "python",
+          "level": 2,
+          "weight": 1,
+          "name": "Python"
+        }
+      ]
+    },
+    {
+      "id": "devops-engineer",
+      "title": "DevOps Engineer",
+      "emoji": "🔁",
+      "domain": "DevOps",
+      "description": "Automates build, test and deployment pipelines and keeps services reliable.",
+      "requiredSkills": [
+        {
+          "skillId": "docker",
+          "level": 4,
+          "weight": 3,
+          "name": "Docker"
+        },
+        {
+          "skillId": "kubernetes",
+          "level": 3,
+          "weight": 3,
+          "name": "Kubernetes"
+        },
+        {
+          "skillId": "jenkins",
+          "level": 3,
+          "weight": 2,
+          "name": "Jenkins"
+        },
+        {
+          "skillId": "linux",
+          "level": 3,
+          "weight": 2,
+          "name": "Linux"
+        },
+        {
+          "skillId": "git",
+          "level": 3,
+          "weight": 2,
+          "name": "Git"
+        },
+        {
+          "skillId": "ansible",
+          "level": 2,
+          "weight": 1,
+          "name": "Ansible"
+        },
+        {
+          "skillId": "bash",
+          "level": 3,
+          "weight": 1,
+          "name": "Bash"
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity-analyst",
+      "title": "Cybersecurity Analyst",
+      "emoji": "🔐",
+      "domain": "Cybersecurity",
+      "description": "Monitors systems, investigates incidents and strengthens defences.",
+      "escoQuery": "ICT security administrator",
+      "requiredSkills": [
+        {
+          "skillId": "cybersecurity",
+          "level": 4,
+          "weight": 3,
+          "name": "Cybersecurity"
+        },
+        {
+          "skillId": "networking",
+          "level": 3,
+          "weight": 3,
+          "name": "Networking"
+        },
+        {
+          "skillId": "linux",
+          "level": 3,
+          "weight": 2,
+          "name": "Linux"
+        },
+        {
+          "skillId": "python",
+          "level": 2,
+          "weight": 1,
+          "name": "Python"
+        },
+        {
+          "skillId": "critical-thinking",
+          "level": 3,
+          "weight": 1,
+          "name": "Critical Thinking"
+        }
+      ]
+    },
+    {
+      "id": "mobile-developer",
+      "title": "Mobile Developer",
+      "emoji": "📱",
+      "domain": "Mobile Development",
+      "description": "Builds applications for Android and iOS.",
+      "escoQuery": "mobile application developer",
+      "requiredSkills": [
+        {
+          "skillId": "flutter",
+          "level": 3,
+          "weight": 3,
+          "name": "Flutter"
+        },
+        {
+          "skillId": "kotlin",
+          "level": 3,
+          "weight": 2,
+          "name": "Kotlin"
+        },
+        {
+          "skillId": "git",
+          "level": 2,
+          "weight": 1,
+          "name": "Git"
+        },
+        {
+          "skillId": "figma",
+          "level": 2,
+          "weight": 1,
+          "name": "Figma"
+        },
+        {
+          "skillId": "postman",
+          "level": 2,
+          "weight": 1,
+          "name": "Postman"
+        }
+      ]
+    },
+    {
+      "id": "project-manager",
+      "title": "IT Project Manager",
+      "emoji": "🗂️",
+      "domain": "Management",
+      "description": "Plans, coordinates and delivers technology projects with a team.",
+      "escoQuery": "ICT project manager",
+      "requiredSkills": [
+        {
+          "skillId": "leadership",
+          "level": 3,
+          "weight": 3,
+          "name": "Leadership"
+        },
+        {
+          "skillId": "communication",
+          "level": 4,
+          "weight": 3,
+          "name": "Communication"
+        },
+        {
+          "skillId": "teamwork",
+          "level": 4,
+          "weight": 2,
+          "name": "Teamwork"
+        },
+        {
+          "skillId": "time-management",
+          "level": 3,
+          "weight": 2,
+          "name": "Time Management"
+        },
+        {
+          "skillId": "jira",
+          "level": 3,
+          "weight": 2,
+          "name": "Jira"
+        }
+      ]
+    }
+  ],
+  "skillCatalog": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "technical",
+      "logo": "python"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "technical",
+      "logo": "javascript"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "technical",
+      "logo": "typescript"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "technical",
+      "logo": "java"
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "technical",
+      "logo": "c"
+    },
+    {
+      "id": "cplusplus",
+      "name": "C++",
+      "category": "technical",
+      "logo": "cplusplus"
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "category": "technical",
+      "logo": "csharp"
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "technical",
+      "logo": "php"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "category": "technical",
+      "logo": "kotlin"
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "technical",
+      "logo": "go"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "category": "technical",
+      "logo": "rust"
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "category": "technical",
+      "logo": "bash"
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "category": "technical",
+      "logo": "angular"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "technical",
+      "logo": "react"
+    },
+    {
+      "id": "vuejs",
+      "name": "Vue.js",
+      "category": "technical",
+      "logo": "vuejs"
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "technical",
+      "logo": "nodejs"
+    },
+    {
+      "id": "spring",
+      "name": "Spring Boot",
+      "category": "technical",
+      "logo": "spring"
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "category": "technical",
+      "logo": "django"
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "technical",
+      "logo": "fastapi"
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "category": "technical",
+      "logo": "flutter"
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "technical",
+      "logo": "html5"
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "technical",
+      "logo": "css3"
+    },
+    {
+      "id": "tailwindcss",
+      "name": "Tailwind CSS",
+      "category": "technical",
+      "logo": "tailwindcss"
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap",
+      "category": "technical",
+      "logo": "bootstrap"
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "technical",
+      "logo": "mysql"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "technical",
+      "logo": "postgresql"
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "technical",
+      "logo": "mongodb"
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "technical",
+      "logo": "tensorflow"
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "technical",
+      "logo": "pytorch"
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "technical",
+      "logo": "pandas"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "tools",
+      "logo": "git"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "tools",
+      "logo": "github"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "tools",
+      "logo": "docker"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "tools",
+      "logo": "kubernetes"
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "tools",
+      "logo": "linux"
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "category": "tools",
+      "logo": "amazonwebservices",
+      "variant": "original-wordmark"
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "category": "tools",
+      "logo": "azure"
+    },
+    {
+      "id": "googlecloud",
+      "name": "Google Cloud",
+      "category": "tools",
+      "logo": "googlecloud"
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "category": "tools",
+      "logo": "jenkins"
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "category": "tools",
+      "logo": "terraform"
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "category": "tools",
+      "logo": "ansible"
+    },
+    {
+      "id": "cloud-computing",
+      "name": "Cloud Computing",
+      "category": "technical",
+      "emoji": "☁️"
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "category": "technical",
+      "emoji": "🔐"
+    },
+    {
+      "id": "networking",
+      "name": "Networking",
+      "category": "technical",
+      "emoji": "🌐"
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "category": "tools",
+      "logo": "vscode"
+    },
+    {
+      "id": "intellij",
+      "name": "IntelliJ IDEA",
+      "category": "tools",
+      "logo": "intellij"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "category": "tools",
+      "logo": "figma"
+    },
+    {
+      "id": "jira",
+      "name": "Jira",
+      "category": "tools",
+      "logo": "jira"
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "category": "tools",
+      "logo": "postman"
+    },
+    {
+      "id": "teamwork",
+      "name": "Teamwork",
+      "category": "soft",
+      "emoji": "🤝"
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "category": "soft",
+      "emoji": "💬"
+    },
+    {
+      "id": "problem-solving",
+      "name": "Problem Solving",
+      "category": "soft",
+      "emoji": "🧩"
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership",
+      "category": "soft",
+      "emoji": "🚀"
+    },
+    {
+      "id": "time-management",
+      "name": "Time Management",
+      "category": "soft",
+      "emoji": "⏱️"
+    },
+    {
+      "id": "creativity",
+      "name": "Creativity",
+      "category": "soft",
+      "emoji": "💡"
+    },
+    {
+      "id": "critical-thinking",
+      "name": "Critical Thinking",
+      "category": "soft",
+      "emoji": "🧠"
+    },
+    {
+      "id": "adaptability",
+      "name": "Adaptability",
+      "category": "soft",
+      "emoji": "🔄"
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "category": "languages",
+      "emoji": "🇬🇧"
+    },
+    {
+      "id": "french",
+      "name": "French",
+      "category": "languages",
+      "emoji": "🇫🇷"
+    },
+    {
+      "id": "arabic",
+      "name": "Arabic",
+      "category": "languages",
+      "emoji": "🇸🇦"
+    },
+    {
+      "id": "german",
+      "name": "German",
+      "category": "languages",
+      "emoji": "🇩🇪"
+    },
+    {
+      "id": "spanish",
+      "name": "Spanish",
+      "category": "languages",
+      "emoji": "🇪🇸"
+    }
+  ],
+  "skillQuizzes": [
+    {
+      "id": "python",
+      "questions": [
+        {
+          "question": "Which keyword defines a function in Python?",
+          "options": [
+            "function",
+            "def",
+            "fun",
+            "define"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What does len([1, 2, 3]) return?",
+          "options": [
+            "2",
+            "4",
+            "3",
+            "It raises an error"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which symbol starts a single-line comment in Python?",
+          "options": [
+            "//",
+            "#",
+            "--",
+            "/*"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What does print(type([])) display?",
+          "options": [
+            "<class 'list'>",
+            "<class 'tuple'>",
+            "<class 'dict'>",
+            "<class 'array'>"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which expression builds the LIST of squares of 0 to 4?",
+          "options": [
+            "[x^2 for x in range(5)]",
+            "(x**2 for x in range(5))",
+            "[x**2 for x in range(5)]",
+            "{x**2 for x in range(5)}"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What does 'hello'[1:3] return?",
+          "options": [
+            "'he'",
+            "'el'",
+            "'ell'",
+            "'hel'"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which of these data types is immutable?",
+          "options": [
+            "list",
+            "dict",
+            "set",
+            "tuple"
+          ],
+          "answer": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Given def f(a, b=[]): b.append(a); return b — what does print(f(2)) show right after calling f(1)?",
+          "options": [
+            "[2]",
+            "[1, 2]",
+            "[1]",
+            "An error"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does the yield keyword do in a function?",
+          "options": [
+            "It stops the program",
+            "It turns the function into a generator that produces values lazily",
+            "It imports a module",
+            "It raises an exception"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the average time complexity of checking \"x in my_set\" for a Python set?",
+          "options": [
+            "O(n)",
+            "O(log n)",
+            "O(1)",
+            "O(n²)"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "questions": [
+        {
+          "question": "Which keyword declares a block-scoped variable that can be reassigned?",
+          "options": [
+            "var",
+            "const",
+            "let",
+            "def"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "What does typeof null return?",
+          "options": [
+            "\"null\"",
+            "\"undefined\"",
+            "\"object\"",
+            "\"number\""
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which array method adds an element at the end of an array?",
+          "options": [
+            "push",
+            "pop",
+            "shift",
+            "unshift"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What is the result of '5' + 3 in JavaScript?",
+          "options": [
+            "8",
+            "\"53\"",
+            "NaN",
+            "An error"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which array method returns a NEW array with the result of a function applied to each element?",
+          "options": [
+            "forEach",
+            "filter",
+            "map",
+            "push"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the difference between == and ===?",
+          "options": [
+            "No difference",
+            "=== compares type and value, == converts types first",
+            "== compares type and value, === converts types first",
+            "=== only works with strings"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does Promise.all() do?",
+          "options": [
+            "Runs the promises one after another",
+            "Resolves when all promises resolve, and rejects if one rejects",
+            "Resolves with the first promise that finishes",
+            "Cancels all the promises"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does console.log(0.1 + 0.2 === 0.3) print?",
+          "options": [
+            "true",
+            "false",
+            "undefined",
+            "It throws an error"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is a closure?",
+          "options": [
+            "A function that closes the browser tab",
+            "A function that keeps access to the variables of its outer scope, even after the outer function has returned",
+            "A way to end a loop",
+            "A function without parameters"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the order of the output? console.log('A'); setTimeout(() => console.log('B'), 0); console.log('C');",
+          "options": [
+            "A, B, C",
+            "A, C, B",
+            "B, A, C",
+            "C, A, B"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "typescript",
+      "questions": [
+        {
+          "question": "What is TypeScript?",
+          "options": [
+            "A database engine",
+            "A superset of JavaScript that adds static types",
+            "A CSS framework",
+            "A replacement for HTML"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which line declares a typed variable correctly?",
+          "options": [
+            "let age = number 20;",
+            "number age = 20;",
+            "let age: number = 20;",
+            "var age(number) = 20;"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command compiles TypeScript into JavaScript?",
+          "options": [
+            "tsc",
+            "tsjs",
+            "ts-run",
+            "jsc"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What is an interface used for?",
+          "options": [
+            "Running code at runtime",
+            "Describing the shape of an object",
+            "Importing modules",
+            "Sending HTTP requests"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does Partial<User> do?",
+          "options": [
+            "Makes all properties of User optional",
+            "Removes all properties",
+            "Makes all properties readonly",
+            "Converts User into an array"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the ? mean in \"name?: string\" inside an interface?",
+          "options": [
+            "The property is optional",
+            "The property is private",
+            "The property can only be a number",
+            "The property is readonly"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does \"let id: string | number\" mean?",
+          "options": [
+            "id must be both a string and a number",
+            "id can hold a string or a number",
+            "id is a function",
+            "id is always empty"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which type forces you to check a value before using it?",
+          "options": [
+            "any",
+            "unknown",
+            "void",
+            "never"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does \"function identity<T>(value: T): T\" illustrate?",
+          "options": [
+            "A decorator",
+            "A generic: a reusable function that works with any type while keeping it",
+            "An enum",
+            "A namespace"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does \"keyof User\" produce?",
+          "options": [
+            "The values of User",
+            "A union of the property names of User",
+            "A copy of User",
+            "The number of properties of User"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "angular",
+      "questions": [
+        {
+          "question": "Which decorator declares an Angular component?",
+          "options": [
+            "@Injectable",
+            "@Component",
+            "@Directive",
+            "@Pipe"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which syntax is string interpolation in a template?",
+          "options": [
+            "[value]",
+            "(value)",
+            "{{ value }}",
+            "*value"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command creates a new Angular project?",
+          "options": [
+            "ng new",
+            "ng create",
+            "ng start",
+            "ng init"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which syntax is an event binding?",
+          "options": [
+            "[click]=\"save()\"",
+            "(click)=\"save()\"",
+            "{{ click }}",
+            "*click=\"save()\""
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does providedIn: 'root' do on a service?",
+          "options": [
+            "Creates a new instance for each component",
+            "Provides one shared instance for the whole app",
+            "Makes the service private to one module",
+            "Deletes the service after first use"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is an @Input() (or input()) used for?",
+          "options": [
+            "Passing data from a parent component to a child component",
+            "Sending data to the server",
+            "Styling a component",
+            "Creating a route"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which Angular class is used to make HTTP requests?",
+          "options": [
+            "HttpClient",
+            "FetchService",
+            "AjaxModule",
+            "RequestManager"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which RxJS operator cancels the previous inner request when a new value arrives (live search)?",
+          "options": [
+            "mergeMap",
+            "concatMap",
+            "switchMap",
+            "exhaustMap"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "What does the async pipe do?",
+          "options": [
+            "Makes a function run faster",
+            "Subscribes to an Observable or Promise in the template and unsubscribes automatically",
+            "Sorts an array",
+            "Formats a date"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the role of a route guard such as canActivate?",
+          "options": [
+            "It styles the active link",
+            "It decides whether the navigation to a route is allowed",
+            "It loads images faster",
+            "It compiles the template"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "questions": [
+        {
+          "question": "What is React?",
+          "options": [
+            "A JavaScript library for building user interfaces",
+            "A database",
+            "A CSS preprocessor",
+            "A Java framework"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which hook manages state in a function component?",
+          "options": [
+            "useFetch",
+            "useState",
+            "useClass",
+            "useRender"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "How do you pass data from a parent component to a child component?",
+          "options": [
+            "Through props",
+            "Through CSS",
+            "Through the DOM id",
+            "Through cookies"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What is JSX?",
+          "options": [
+            "A database query language",
+            "A CSS extension",
+            "A syntax that lets you write HTML-like markup in JavaScript",
+            "A testing tool"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the dependency array of useEffect control?",
+          "options": [
+            "The CSS applied to the component",
+            "When the effect runs again",
+            "The component name",
+            "The number of renders allowed"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What happens when you call the setter returned by useState?",
+          "options": [
+            "Nothing",
+            "React re-renders the component with the new state",
+            "The page reloads",
+            "The component is deleted"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which is the correct way to handle a click in JSX?",
+          "options": [
+            "onclick=\"handleClick()\"",
+            "onClick={handleClick}",
+            "(click)=\"handleClick()\"",
+            "on-click=handleClick"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Why should list items have a stable \"key\" prop?",
+          "options": [
+            "To style them differently",
+            "To help React identify which items changed",
+            "To sort them automatically",
+            "To make them clickable"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is useMemo used for?",
+          "options": [
+            "Fetching data from an API",
+            "Memoizing an expensive computed value between renders",
+            "Creating a new component",
+            "Handling routes"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Why should you avoid mutating state directly (for example state.push(x))?",
+          "options": [
+            "It is slower to type",
+            "React may not detect the change, so the UI may not update",
+            "It deletes the component",
+            "It is forbidden by the browser"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "questions": [
+        {
+          "question": "Which is the entry point of a Java program?",
+          "options": [
+            "public static void main(String[] args)",
+            "void start()",
+            "public main()",
+            "static void run(String args)"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which of these is a primitive type?",
+          "options": [
+            "String",
+            "ArrayList",
+            "int",
+            "Integer"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which keyword creates a new object?",
+          "options": [
+            "new",
+            "create",
+            "make",
+            "object"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which keyword makes a class inherit from another class?",
+          "options": [
+            "implements",
+            "inherits",
+            "super",
+            "extends"
+          ],
+          "answer": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the final keyword do on a variable?",
+          "options": [
+            "It makes it global",
+            "It prevents it from being reassigned",
+            "It deletes it after use",
+            "It makes it private"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which collection does not allow duplicate elements?",
+          "options": [
+            "List",
+            "Set",
+            "ArrayList",
+            "Queue"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the static keyword mean on a method?",
+          "options": [
+            "It can only be called once",
+            "It belongs to the class, not to an instance",
+            "It cannot return a value",
+            "It is private"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the difference between == and equals() for Strings?",
+          "options": [
+            "No difference",
+            "== compares references, equals() compares content",
+            "== compares content, equals() compares references",
+            "equals() only works with numbers"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What happens if a method can throw a checked exception that is neither caught nor declared?",
+          "options": [
+            "It runs normally",
+            "The code does not compile",
+            "The exception is ignored silently",
+            "The JVM restarts"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the cost of get(i) on an ArrayList compared to a LinkedList?",
+          "options": [
+            "ArrayList is O(1), LinkedList is O(n)",
+            "Both are O(1)",
+            "ArrayList is O(n), LinkedList is O(1)",
+            "Both are O(n)"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "questions": [
+        {
+          "question": "Which statement retrieves data from a table?",
+          "options": [
+            "GET",
+            "FETCH",
+            "SELECT",
+            "OPEN"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which clause filters rows?",
+          "options": [
+            "ORDER BY",
+            "WHERE",
+            "GROUP BY",
+            "LIMIT"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which statement adds a new row to a table?",
+          "options": [
+            "INSERT INTO",
+            "ADD ROW",
+            "NEW ROW",
+            "PUSH INTO"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which join returns all rows from the left table, even without a match?",
+          "options": [
+            "INNER JOIN",
+            "LEFT JOIN",
+            "CROSS JOIN",
+            "SELF JOIN"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which expression counts all rows?",
+          "options": [
+            "SUM(*)",
+            "TOTAL(*)",
+            "ROWS(*)",
+            "COUNT(*)"
+          ],
+          "answer": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a primary key?",
+          "options": [
+            "A column that uniquely identifies each row",
+            "A password for the database",
+            "The first column of a table",
+            "A column that can contain duplicates"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does SELECT DISTINCT do?",
+          "options": [
+            "Sorts the result",
+            "Removes duplicate rows from the result",
+            "Deletes the table",
+            "Counts the rows"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the difference between WHERE and HAVING?",
+          "options": [
+            "None, they are identical",
+            "HAVING filters groups after GROUP BY, WHERE filters rows before",
+            "WHERE filters groups, HAVING filters rows",
+            "HAVING only works with numbers"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does this query return? SELECT * FROM a LEFT JOIN b ON a.id = b.a_id WHERE b.a_id IS NULL",
+          "options": [
+            "Rows of a that have no match in b",
+            "Rows of b that have no match in a",
+            "Only rows that match in both tables",
+            "All rows of both tables"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does the Atomicity property of ACID guarantee?",
+          "options": [
+            "Queries run faster",
+            "A transaction is all-or-nothing",
+            "Data is encrypted",
+            "Tables never have duplicates"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "html",
+      "questions": [
+        {
+          "question": "Which element defines the main heading of a page?",
+          "options": [
+            "<head>",
+            "<h1>",
+            "<title>",
+            "<header>"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which attribute sets the destination of a link?",
+          "options": [
+            "src",
+            "link",
+            "href",
+            "url"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which element creates a paragraph?",
+          "options": [
+            "<p>",
+            "<para>",
+            "<text>",
+            "<pg>"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which element is semantic for a group of navigation links?",
+          "options": [
+            "<div>",
+            "<span>",
+            "<section>",
+            "<nav>"
+          ],
+          "answer": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Which attribute gives alternative text to an image?",
+          "options": [
+            "title",
+            "alt",
+            "caption",
+            "text"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the difference between <div> and <span>?",
+          "options": [
+            "<div> is block-level, <span> is inline",
+            "<div> is inline, <span> is block-level",
+            "There is no difference",
+            "<span> can only contain images"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which attribute makes a form field mandatory?",
+          "options": [
+            "mandatory",
+            "needed",
+            "required",
+            "important"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the purpose of <!DOCTYPE html>?",
+          "options": [
+            "It links the CSS file",
+            "It tells the browser the page uses HTML5 standards mode",
+            "It adds a comment",
+            "It sets the page language"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the purpose of <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">?",
+          "options": [
+            "It sets the page title",
+            "It controls the layout on mobile devices (responsive design)",
+            "It loads a script",
+            "It adds a favicon"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Which script attribute downloads the file in parallel and runs it only after the HTML is fully parsed?",
+          "options": [
+            "async",
+            "defer",
+            "preload",
+            "lazy"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "questions": [
+        {
+          "question": "Which property changes the text color?",
+          "options": [
+            "font-color",
+            "text-color",
+            "color",
+            "foreground"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which selector targets the element with id=\"main\"?",
+          "options": [
+            ".main",
+            "#main",
+            "main",
+            "*main"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which property sets the space INSIDE an element's border?",
+          "options": [
+            "margin",
+            "padding",
+            "spacing",
+            "gap"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which declaration creates a flex container?",
+          "options": [
+            "display: flex;",
+            "flex: container;",
+            "position: flex;",
+            "layout: flex;"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does box-sizing: border-box do?",
+          "options": [
+            "Removes borders",
+            "Includes padding and border in the element width",
+            "Adds a shadow",
+            "Makes the box round"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is an element with position: absolute positioned relative to?",
+          "options": [
+            "The browser window only",
+            "Its nearest positioned ancestor",
+            "The previous sibling",
+            "The body, always"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which unit is relative to the font size of the root element?",
+          "options": [
+            "px",
+            "em",
+            "rem",
+            "pt"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Which selector has the highest specificity?",
+          "options": [
+            ".a .b .c",
+            "div p span",
+            "ul li.active",
+            "#id"
+          ],
+          "answer": 3,
+          "difficulty": 3
+        },
+        {
+          "question": "What does z-index control?",
+          "options": [
+            "The zoom level",
+            "The stacking order of overlapping elements",
+            "The font weight",
+            "The animation speed"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does \"grid-template-columns: repeat(3, 1fr)\" create?",
+          "options": [
+            "Three rows of equal height",
+            "Three columns of equal width",
+            "A grid with three gaps",
+            "Three nested grids"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "questions": [
+        {
+          "question": "Which command creates a new Git repository?",
+          "options": [
+            "git start",
+            "git init",
+            "git new",
+            "git create"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command stages changes for the next commit?",
+          "options": [
+            "git add",
+            "git push",
+            "git pull",
+            "git clone"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command shows the state of your working directory?",
+          "options": [
+            "git state",
+            "git look",
+            "git status",
+            "git show-all"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command downloads remote changes and merges them?",
+          "options": [
+            "git push",
+            "git init",
+            "git pull",
+            "git stash"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What does git checkout -b feature do?",
+          "options": [
+            "Deletes the branch feature",
+            "Creates the branch feature and switches to it",
+            "Merges feature into main",
+            "Shows the history of feature"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does git stash do?",
+          "options": [
+            "Deletes all your commits",
+            "Temporarily saves your uncommitted changes",
+            "Uploads your code to the server",
+            "Renames the branch"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a .gitignore file for?",
+          "options": [
+            "Listing the files Git should not track",
+            "Storing passwords",
+            "Listing the contributors",
+            "Compressing the repository"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the main difference between merge and rebase?",
+          "options": [
+            "Rebase replays your commits on top of another branch, merge keeps both histories with a merge commit",
+            "Merge deletes the old branch, rebase does not",
+            "They are exactly the same",
+            "Rebase only works on remote branches"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does git reset --hard HEAD~1 do?",
+          "options": [
+            "Creates a new commit",
+            "Moves the branch back by one commit and discards the changes",
+            "Renames the last commit",
+            "Pushes the last commit"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does git cherry-pick <hash> do?",
+          "options": [
+            "Deletes a commit",
+            "Applies a specific commit on top of the current branch",
+            "Merges all branches",
+            "Shows the author of a commit"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "questions": [
+        {
+          "question": "What is a container?",
+          "options": [
+            "A full virtual machine with its own kernel",
+            "A lightweight isolated process packaged with its dependencies",
+            "A database",
+            "A code editor"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command lists the running containers?",
+          "options": [
+            "docker list",
+            "docker show",
+            "docker ps",
+            "docker status"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command downloads an image from a registry?",
+          "options": [
+            "docker pull",
+            "docker fetch",
+            "docker get",
+            "docker load-remote"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which file describes how to build an image?",
+          "options": [
+            "package.json",
+            "Dockerfile",
+            "Makefile",
+            ".env"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does docker run -p 8080:80 nginx do?",
+          "options": [
+            "Maps host port 8080 to container port 80",
+            "Maps container port 8080 to host port 80",
+            "Runs nginx 80 times",
+            "Limits nginx to 8080 MB"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the difference between an image and a container?",
+          "options": [
+            "An image is a read-only template, a container is a running instance of it",
+            "They are the same thing",
+            "A container is a template, an image is a running instance",
+            "An image is a database"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is Docker Compose used for?",
+          "options": [
+            "Compressing images",
+            "Defining and running multi-container applications with a YAML file",
+            "Monitoring the CPU",
+            "Writing the Dockerfile automatically"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a Docker volume used for?",
+          "options": [
+            "Making the image smaller",
+            "Persisting data outside the container lifecycle",
+            "Increasing CPU speed",
+            "Encrypting the network"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the difference between RUN and CMD in a Dockerfile?",
+          "options": [
+            "RUN executes at build time, CMD defines the default command at container start",
+            "They are identical",
+            "RUN starts the container, CMD builds the image",
+            "CMD can only be used once per project"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the main advantage of a multi-stage build?",
+          "options": [
+            "Faster internet",
+            "A smaller final image, because build tools are left behind",
+            "More containers at once",
+            "Automatic backups"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "questions": [
+        {
+          "question": "Which command lists files in a directory?",
+          "options": [
+            "cd",
+            "rm",
+            "ls",
+            "pwd"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command prints the current directory?",
+          "options": [
+            "pwd",
+            "whoami",
+            "cd",
+            "ls"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command creates a new directory?",
+          "options": [
+            "newdir",
+            "mkdir",
+            "touch",
+            "mk"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What does chmod 755 file mean?",
+          "options": [
+            "Everyone can only read",
+            "Owner: read/write/execute; group and others: read/execute",
+            "Only root can access it",
+            "The file is deleted after execution"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which command searches for text inside files?",
+          "options": [
+            "find",
+            "cat",
+            "chmod",
+            "grep"
+          ],
+          "answer": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Which command shows the end of a file and can follow it live with -f?",
+          "options": [
+            "head",
+            "tail",
+            "less",
+            "cat"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does sudo do?",
+          "options": [
+            "Deletes a user",
+            "Runs a command with administrator (root) privileges",
+            "Shuts the computer down",
+            "Lists the users"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the pipe | do in \"ls | grep txt\"?",
+          "options": [
+            "Sends the output of ls as input of grep",
+            "Runs both commands at the same time on different files",
+            "Saves the output into a file named grep",
+            "Ignores errors"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does \">>\" do in \"echo hi >> file.txt\"?",
+          "options": [
+            "Overwrites the file",
+            "Appends the output to the end of the file",
+            "Deletes the file",
+            "Reads the file"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does \"kill -9 PID\" do?",
+          "options": [
+            "Pauses the process",
+            "Forcefully terminates the process",
+            "Lists the process",
+            "Restarts the process"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "cloud-computing",
+      "questions": [
+        {
+          "question": "What does \"cloud computing\" mean?",
+          "options": [
+            "Storing files only on a USB drive",
+            "Delivering computing resources (servers, storage, databases) over the internet on demand",
+            "Using only weather data",
+            "A type of antivirus"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which of these is a cloud service model?",
+          "options": [
+            "FTP",
+            "DNS",
+            "SaaS",
+            "RAID"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "What does \"pay-as-you-go\" mean in the cloud?",
+          "options": [
+            "You pay a fixed price forever",
+            "You pay only for the resources you actually use",
+            "You pay only when you log in",
+            "Everything is free"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which model gives you virtual machines, storage and networks that you manage yourself?",
+          "options": [
+            "SaaS",
+            "PaaS",
+            "IaaS",
+            "FaaS"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Which of these is a typical SaaS application?",
+          "options": [
+            "Amazon EC2",
+            "Gmail",
+            "Terraform",
+            "A bare virtual machine"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a public cloud?",
+          "options": [
+            "A cloud used by a single company in its own data center",
+            "Infrastructure owned by a provider and shared by many customers over the internet",
+            "A free Wi-Fi network",
+            "A backup stored on paper"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does \"elasticity\" mean in the cloud?",
+          "options": [
+            "The cloud never fails",
+            "Data is always encrypted",
+            "Resources can automatically scale up and down with demand",
+            "Servers can be moved by hand"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "In the shared responsibility model, who is responsible for securing the customer data and configuration?",
+          "options": [
+            "The cloud provider alone",
+            "The customer",
+            "Nobody",
+            "The internet provider"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is a hybrid cloud?",
+          "options": [
+            "Two public clouds from the same provider",
+            "A mix of on-premises/private infrastructure and public cloud working together",
+            "A cloud with no servers",
+            "A mobile-only cloud"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Why deploy an application across several availability zones?",
+          "options": [
+            "It makes the code shorter",
+            "It removes the need for backups",
+            "The app stays available if one data center fails",
+            "It is always cheaper"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "questions": [
+        {
+          "question": "What does AWS stand for?",
+          "options": [
+            "Advanced Web Services",
+            "Amazon Web Services",
+            "Automated Windows Server",
+            "Application Web Software"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which AWS service provides object storage?",
+          "options": [
+            "EC2",
+            "RDS",
+            "S3",
+            "Lambda"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which AWS service provides virtual servers?",
+          "options": [
+            "EC2",
+            "S3",
+            "IAM",
+            "CloudWatch"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which service lets you run code without managing servers?",
+          "options": [
+            "Amazon EC2",
+            "AWS Lambda",
+            "Amazon S3",
+            "AWS IAM"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does AWS IAM manage?",
+          "options": [
+            "Network speed",
+            "Database backups",
+            "Users, roles and permissions",
+            "Billing invoices only"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Which service is a managed relational database service?",
+          "options": [
+            "Amazon S3",
+            "Amazon RDS",
+            "Amazon SQS",
+            "AWS Lambda"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is an AWS Region?",
+          "options": [
+            "A single server",
+            "A type of storage",
+            "A billing plan",
+            "A geographic area containing several Availability Zones"
+          ],
+          "answer": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "Which service distributes incoming traffic across several EC2 instances?",
+          "options": [
+            "AWS CloudTrail",
+            "Elastic Load Balancing",
+            "Amazon Glacier",
+            "AWS Glue"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Which S3 storage option is meant for long-term archives at the lowest cost?",
+          "options": [
+            "S3 Standard",
+            "S3 Glacier Deep Archive",
+            "S3 Express One Zone",
+            "EBS"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does the principle of least privilege mean in IAM?",
+          "options": [
+            "Give everyone admin rights",
+            "Use one shared account",
+            "Disable all permissions",
+            "Grant only the permissions needed to do the task"
+          ],
+          "answer": 3,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "flutter",
+      "questions": [
+        {
+          "question": "Which programming language does Flutter use?",
+          "options": [
+            "Kotlin",
+            "Swift",
+            "Dart",
+            "Java"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which company created Flutter?",
+          "options": [
+            "Apple",
+            "Google",
+            "Microsoft",
+            "Meta"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "In Flutter, almost everything is a...",
+          "options": [
+            "Fragment",
+            "Activity",
+            "Controller",
+            "Widget"
+          ],
+          "answer": 3,
+          "difficulty": 1
+        },
+        {
+          "question": "What is the difference between StatelessWidget and StatefulWidget?",
+          "options": [
+            "A StatelessWidget can change its state",
+            "They are identical",
+            "A StatefulWidget has state that can change over time",
+            "A StatefulWidget cannot display text"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Which method triggers a rebuild after changing state in a StatefulWidget?",
+          "options": [
+            "refresh()",
+            "setState()",
+            "update()",
+            "rebuildNow()"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which widget arranges its children vertically?",
+          "options": [
+            "Row",
+            "Stack",
+            "Column",
+            "Wrap"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Which file declares the dependencies of a Flutter project?",
+          "options": [
+            "pubspec.yaml",
+            "package.json",
+            "AndroidManifest.xml",
+            "main.dart"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does Hot Reload do?",
+          "options": [
+            "Restarts the phone",
+            "Injects updated code into the running app while keeping its state",
+            "Deletes the build folder",
+            "Publishes the app to the store"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does BuildContext represent?",
+          "options": [
+            "The app theme",
+            "The internet connection",
+            "The location of a widget in the widget tree",
+            "The database"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "Which constructor builds a long scrollable list lazily, only for the visible items?",
+          "options": [
+            "Column",
+            "ListView.builder",
+            "Row",
+            "Container"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "kotlin",
+      "questions": [
+        {
+          "question": "Which keyword declares a read-only variable in Kotlin?",
+          "options": [
+            "var",
+            "val",
+            "let",
+            "const var"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "How do you declare a function in Kotlin?",
+          "options": [
+            "function",
+            "def",
+            "fun",
+            "func"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which platform officially recommends Kotlin as its preferred language?",
+          "options": [
+            "Android",
+            "Windows Phone",
+            "Arduino",
+            "macOS Finder"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What does the safe call operator ?. do?",
+          "options": [
+            "Always throws an exception",
+            "Calls the member only if the object is not null",
+            "Converts to a string",
+            "Declares a nullable type"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a data class mainly used for?",
+          "options": [
+            "Opening network connections",
+            "Drawing the UI",
+            "Holding data, with equals(), hashCode(), toString() and copy() generated",
+            "Running background threads"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What does \"val name: String? = null\" mean?",
+          "options": [
+            "name can never be null",
+            "name can hold a String or null",
+            "name is a function",
+            "name is a constant of type Int"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the Elvis operator ?: do?",
+          "options": [
+            "Compares two strings",
+            "Declares a lambda",
+            "Casts a type",
+            "Returns the right side if the left side is null"
+          ],
+          "answer": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "What are coroutines used for?",
+          "options": [
+            "Styling layouts",
+            "Writing asynchronous, non-blocking code in a sequential style",
+            "Compiling to JavaScript only",
+            "Managing Gradle plugins"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does an extension function allow?",
+          "options": [
+            "Deleting a class",
+            "Making a class final",
+            "Adding a function to an existing class without modifying or inheriting from it",
+            "Importing Java libraries only"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the difference between lateinit and lazy?",
+          "options": [
+            "They are identical",
+            "lateinit is for a non-null var initialized later, lazy computes a val on first access",
+            "lazy is for functions only",
+            "lateinit runs at compile time"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "questions": [
+        {
+          "question": "What does the CIA triad stand for in security?",
+          "options": [
+            "Control, Inspection, Audit",
+            "Confidentiality, Integrity, Availability",
+            "Cryptography, Identity, Access",
+            "Central Intelligence Agency"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What is phishing?",
+          "options": [
+            "A hardware failure",
+            "Fraudulent messages that trick users into revealing sensitive information",
+            "A type of firewall",
+            "A backup method"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which password is the strongest?",
+          "options": [
+            "123456",
+            "password",
+            "A long passphrase mixing letters, numbers and symbols",
+            "Your birth date"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "What does a firewall do?",
+          "options": [
+            "Speeds up the internet",
+            "Filters network traffic according to rules",
+            "Stores passwords",
+            "Compresses files"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does multi-factor authentication (MFA) add?",
+          "options": [
+            "A second proof of identity besides the password",
+            "A faster login",
+            "A bigger password",
+            "A backup of the data"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is SQL injection?",
+          "options": [
+            "A database backup tool",
+            "Inserting malicious SQL into an input to manipulate the database",
+            "A way to speed up queries",
+            "A type of index"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the difference between encryption and hashing?",
+          "options": [
+            "Hashing is reversible, encryption is not",
+            "They are the same",
+            "Encryption is reversible with a key, hashing is one-way",
+            "Hashing needs two keys"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What is Cross-Site Scripting (XSS)?",
+          "options": [
+            "Copying a website design",
+            "Injecting malicious scripts into pages viewed by other users",
+            "Linking two servers",
+            "A type of DDoS attack"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does the principle of least privilege mean?",
+          "options": [
+            "Users get only the minimum access needed for their job",
+            "Everyone shares one admin account",
+            "Privileges never expire",
+            "Only the CEO has access"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is a zero-day vulnerability?",
+          "options": [
+            "A bug fixed on day zero",
+            "A flaw unknown to the vendor, with no patch available yet",
+            "A virus that deletes data in zero days",
+            "A test environment"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "questions": [
+        {
+          "question": "What does IP stand for?",
+          "options": [
+            "Internet Protocol",
+            "Internal Process",
+            "Input Port",
+            "Integrated Platform"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which protocol is used to load web pages securely?",
+          "options": [
+            "FTP",
+            "HTTPS",
+            "SMTP",
+            "Telnet"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which device routes packets between different networks?",
+          "options": [
+            "Switch",
+            "Hub",
+            "Router",
+            "Repeater"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which protocol translates domain names into IP addresses?",
+          "options": [
+            "DHCP",
+            "DNS",
+            "ARP",
+            "NAT"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "How many layers does the OSI model have?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "answer": 3,
+          "difficulty": 2
+        },
+        {
+          "question": "What does DHCP do?",
+          "options": [
+            "Encrypts traffic",
+            "Automatically assigns IP addresses to devices",
+            "Blocks viruses",
+            "Translates domain names"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the default port of HTTPS?",
+          "options": [
+            "80",
+            "21",
+            "443",
+            "25"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the difference between TCP and UDP?",
+          "options": [
+            "TCP is connection-oriented and reliable, UDP is connectionless and faster without guarantees",
+            "UDP is reliable, TCP is not",
+            "They are the same",
+            "TCP is only for email"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "How many usable host addresses does a /24 network have?",
+          "options": [
+            "256",
+            "255",
+            "254",
+            "253"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "At which OSI layer do routers mainly operate?",
+          "options": [
+            "Layer 1 (Physical)",
+            "Layer 2 (Data link)",
+            "Layer 3 (Network)",
+            "Layer 7 (Application)"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "nodejs",
+      "questions": [
+        {
+          "question": "What is Node.js?",
+          "options": [
+            "A JavaScript runtime built on Chrome's V8 engine that runs JavaScript outside the browser",
+            "A CSS framework",
+            "A database",
+            "A code editor"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command installs a package with npm?",
+          "options": [
+            "npm get",
+            "npm install",
+            "npm add-package",
+            "npm fetch"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which file lists a project's dependencies?",
+          "options": [
+            "index.html",
+            "node.config",
+            "package.json",
+            "dependencies.txt"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which built-in module is used to work with files?",
+          "options": [
+            "http",
+            "fs",
+            "os",
+            "url"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is Express?",
+          "options": [
+            "A minimal web framework for Node.js",
+            "A database",
+            "A testing tool",
+            "A package manager"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does \"npm start\" run?",
+          "options": [
+            "The script named \"start\" in package.json",
+            "The first file in the folder",
+            "A test suite",
+            "An update of all packages"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does module.exports (or export) do?",
+          "options": [
+            "Deletes a module",
+            "Makes functions or values available to other files",
+            "Starts the server",
+            "Installs a package"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the event loop allow Node.js to do?",
+          "options": [
+            "Run several threads for each request",
+            "Handle many I/O operations without blocking, on a single main thread",
+            "Compile TypeScript",
+            "Open browser windows"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is middleware in Express?",
+          "options": [
+            "A database driver",
+            "A function that runs between the request and the response and can call next()",
+            "A CSS file",
+            "A type of route"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Why is a heavy synchronous computation a problem in Node.js?",
+          "options": [
+            "It uses too much disk space",
+            "It blocks the event loop, so all other requests have to wait",
+            "It deletes variables",
+            "It is not allowed by npm"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "questions": [
+        {
+          "question": "What is Spring Boot?",
+          "options": [
+            "A JavaScript library",
+            "A Java framework that simplifies creating stand-alone Spring applications with auto-configuration",
+            "A database",
+            "A cloud provider"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which annotation marks the main class of a Spring Boot application?",
+          "options": [
+            "@Main",
+            "@SpringBootApplication",
+            "@Start",
+            "@Application"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which language is Spring Boot mainly used with?",
+          "options": [
+            "Python",
+            "PHP",
+            "Java",
+            "Ruby"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which annotation creates a REST controller?",
+          "options": [
+            "@RestController",
+            "@Service",
+            "@Entity",
+            "@Repository"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is dependency injection?",
+          "options": [
+            "A component receives its dependencies from the container instead of creating them",
+            "Copying code between projects",
+            "A security attack",
+            "A database migration"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which annotation asks Spring to inject a bean automatically?",
+          "options": [
+            "@Inject-me",
+            "@Autowired",
+            "@Create",
+            "@Bean-it"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which file holds the main configuration of a Spring Boot app?",
+          "options": [
+            "pom.xml only",
+            "application.properties (or application.yml)",
+            "config.js",
+            "settings.ini"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is Spring Data JPA used for?",
+          "options": [
+            "Drawing the UI",
+            "Simplifying database access with repositories",
+            "Sending emails",
+            "Compiling Java"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does @Transactional do?",
+          "options": [
+            "Runs the method in a transaction, with rollback on runtime exceptions",
+            "Makes the method faster",
+            "Makes the method private",
+            "Encrypts the method result"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the default scope of a Spring bean?",
+          "options": [
+            "Prototype",
+            "Request",
+            "Singleton",
+            "Session"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "django",
+      "questions": [
+        {
+          "question": "Which language is Django written in?",
+          "options": [
+            "Ruby",
+            "Python",
+            "Java",
+            "PHP"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command creates a new Django project?",
+          "options": [
+            "django-admin startproject",
+            "django new",
+            "python create-django",
+            "pip start django"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which pattern does Django follow?",
+          "options": [
+            "MVVM",
+            "MVC only",
+            "MTV (Model-Template-View)",
+            "Flux"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Where are database models defined in a Django app?",
+          "options": [
+            "views.py",
+            "models.py",
+            "urls.py",
+            "admin.py"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does \"python manage.py migrate\" do?",
+          "options": [
+            "Starts the server",
+            "Applies the model changes to the database schema",
+            "Creates a superuser",
+            "Runs the tests"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the Django admin?",
+          "options": [
+            "A built-in interface to manage the data of your models",
+            "A deployment tool",
+            "A CSS library",
+            "A testing framework"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which file maps URLs to views?",
+          "options": [
+            "models.py",
+            "settings.py",
+            "urls.py",
+            "wsgi.py"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the Django ORM let you do?",
+          "options": [
+            "Query the database using Python objects instead of raw SQL",
+            "Design web pages",
+            "Send emails",
+            "Compress images"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does {% csrf_token %} protect against?",
+          "options": [
+            "SQL injection",
+            "Cross-Site Request Forgery",
+            "Slow queries",
+            "Memory leaks"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the difference between select_related and prefetch_related?",
+          "options": [
+            "select_related uses a SQL JOIN for single-valued relations, prefetch_related runs separate queries and joins them in Python",
+            "They are identical",
+            "prefetch_related only works with images",
+            "select_related deletes related objects"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "vuejs",
+      "questions": [
+        {
+          "question": "Who created Vue.js?",
+          "options": [
+            "Evan You",
+            "Jordan Walke",
+            "Misko Hevery",
+            "Brendan Eich"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which directive binds an attribute dynamically?",
+          "options": [
+            "v-if",
+            "v-bind",
+            "v-text-only",
+            "v-link"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which directive loops over a list?",
+          "options": [
+            "v-loop",
+            "v-each",
+            "v-for",
+            "v-repeat"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which directive gives two-way binding on form inputs?",
+          "options": [
+            "v-model",
+            "v-bind",
+            "v-on",
+            "v-show"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the shorthand of v-on:click?",
+          "options": [
+            "#click",
+            ":click",
+            "@click",
+            "&click"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a computed property?",
+          "options": [
+            "A cached value that is recalculated only when its dependencies change",
+            "A CSS rule",
+            "A server function",
+            "An HTML attribute"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which functions create reactive state in the Composition API?",
+          "options": [
+            "ref() and reactive()",
+            "state() and store()",
+            "data() only",
+            "watchOnly()"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What are props?",
+          "options": [
+            "Local variables",
+            "Custom attributes used to pass data from a parent to a child component",
+            "CSS classes",
+            "Server routes"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the difference between v-if and v-show?",
+          "options": [
+            "v-if adds/removes the element from the DOM, v-show toggles its CSS display",
+            "They are identical",
+            "v-show removes the element from the DOM",
+            "v-if only works on buttons"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is Pinia?",
+          "options": [
+            "The official state management library for Vue",
+            "A CSS framework",
+            "A testing library",
+            "A build tool"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "questions": [
+        {
+          "question": "What is PostgreSQL?",
+          "options": [
+            "An open-source relational database",
+            "A JavaScript framework",
+            "A cloud provider",
+            "A text editor"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command-line tool opens an interactive PostgreSQL terminal?",
+          "options": [
+            "pgsh",
+            "psql",
+            "postgres-cli",
+            "pgrun"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which data type stores text of any length?",
+          "options": [
+            "CHAR(1)",
+            "INT",
+            "TEXT",
+            "BOOLEAN"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "What does SERIAL do for a column?",
+          "options": [
+            "Encrypts it",
+            "Creates an auto-incrementing integer",
+            "Makes it a foreign key",
+            "Sorts the table"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a foreign key?",
+          "options": [
+            "A column that references the primary key of another table",
+            "A password column",
+            "A column with random values",
+            "An index type"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does EXPLAIN show?",
+          "options": [
+            "The table structure",
+            "The execution plan of a query",
+            "The list of users",
+            "The server logs"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which data type stores JSON with indexing support?",
+          "options": [
+            "JSONB",
+            "XMLTEXT",
+            "BLOBJSON",
+            "OBJECT"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does VACUUM do?",
+          "options": [
+            "Deletes the database",
+            "Reclaims storage from dead rows and helps keep statistics up to date",
+            "Backs up the data",
+            "Encrypts the tables"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "Which index type is created by default with CREATE INDEX?",
+          "options": [
+            "Hash",
+            "GiST",
+            "B-tree",
+            "BRIN"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "What does MVCC (Multi-Version Concurrency Control) allow?",
+          "options": [
+            "Readers do not block writers, and writers do not block readers",
+            "Only one user at a time",
+            "Automatic backups",
+            "Faster network"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "questions": [
+        {
+          "question": "What kind of database is MongoDB?",
+          "options": [
+            "Relational (SQL)",
+            "NoSQL document database",
+            "Graph-only database",
+            "Spreadsheet"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "In which format does MongoDB store documents?",
+          "options": [
+            "BSON (binary JSON)",
+            "CSV",
+            "YAML",
+            "Plain text"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What is a collection in MongoDB?",
+          "options": [
+            "A group of documents, similar to a table",
+            "A user account",
+            "A backup",
+            "A query"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which method inserts a single document?",
+          "options": [
+            "add()",
+            "insertOne()",
+            "push()",
+            "create-one()"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which filter selects documents where age is greater than 18?",
+          "options": [
+            "{ age: { $gt: 18 } }",
+            "{ age > 18 }",
+            "{ $age: 18+ }",
+            "{ age: \"bigger\" }"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the _id field?",
+          "options": [
+            "A password",
+            "A unique identifier of each document (an ObjectId by default)",
+            "The collection name",
+            "The database size"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the aggregation pipeline do?",
+          "options": [
+            "Backs up data",
+            "Processes documents through stages such as $match and $group",
+            "Creates users",
+            "Compresses collections"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Why create an index on a field?",
+          "options": [
+            "To speed up queries on that field",
+            "To delete duplicates automatically",
+            "To encrypt the field",
+            "To rename the field"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is sharding?",
+          "options": [
+            "Copying data to a second disk",
+            "Distributing data across several servers horizontally",
+            "Encrypting data",
+            "Deleting old data"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is a replica set?",
+          "options": [
+            "A group of MongoDB servers holding the same data for redundancy and high availability",
+            "A set of indexes",
+            "A set of queries",
+            "A single large server"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "pandas",
+      "questions": [
+        {
+          "question": "What is Pandas?",
+          "options": [
+            "A Python library for data analysis and manipulation",
+            "A web browser",
+            "A database server",
+            "A JavaScript framework"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What is the main 2D data structure of Pandas?",
+          "options": [
+            "Array",
+            "DataFrame",
+            "Tuple",
+            "Graph"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which function reads a CSV file?",
+          "options": [
+            "pd.load_csv()",
+            "pd.open_csv()",
+            "pd.read_csv()",
+            "pd.csv()"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "Which method shows the first 5 rows of a DataFrame?",
+          "options": [
+            "head()",
+            "first()",
+            "top()",
+            "begin()"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "How do you select the column \"age\" of a DataFrame df?",
+          "options": [
+            "df.get_row(\"age\")",
+            "df[\"age\"]",
+            "df(age)",
+            "df->age"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which method gives summary statistics (count, mean, std...)?",
+          "options": [
+            "stats()",
+            "summary()",
+            "describe()",
+            "info_all()"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Which method removes rows with missing values?",
+          "options": [
+            "dropna()",
+            "clean()",
+            "remove_nan()",
+            "fillna()"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the difference between loc and iloc?",
+          "options": [
+            "loc selects by labels, iloc selects by integer positions",
+            "They are identical",
+            "iloc selects by labels, loc by positions",
+            "loc only works on columns"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does groupby() do?",
+          "options": [
+            "Sorts the columns",
+            "Splits the data into groups so you can apply an aggregation",
+            "Deletes duplicates",
+            "Merges two files"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does pd.merge() do?",
+          "options": [
+            "Combines DataFrames with a SQL-like join on keys",
+            "Splits a DataFrame",
+            "Plots a chart",
+            "Saves a file"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "questions": [
+        {
+          "question": "Which company developed TensorFlow?",
+          "options": [
+            "Facebook",
+            "Google",
+            "Amazon",
+            "IBM"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What is a tensor?",
+          "options": [
+            "A multi-dimensional array of numbers",
+            "A type of database",
+            "A web server",
+            "A neural network layer only"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which high-level API is used to build models in TensorFlow?",
+          "options": [
+            "Keras",
+            "Flask",
+            "Pandas",
+            "Django"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which layer type is commonly used for images?",
+          "options": [
+            "Embedding",
+            "Conv2D",
+            "LSTM only",
+            "Dropout"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does model.fit() do?",
+          "options": [
+            "Saves the model",
+            "Trains the model on data",
+            "Deletes the model",
+            "Draws the model"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is an epoch?",
+          "options": [
+            "One full pass over the training dataset",
+            "One neuron",
+            "One batch of data",
+            "One prediction"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which activation function is typical for the output of a binary classifier?",
+          "options": [
+            "ReLU",
+            "Softmax only",
+            "Sigmoid",
+            "Tanh"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "What is overfitting?",
+          "options": [
+            "The model is too small",
+            "The model performs well on training data but poorly on new data",
+            "The model trains too fast",
+            "The data has no labels"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does a Dropout layer do?",
+          "options": [
+            "Randomly deactivates neurons during training to reduce overfitting",
+            "Deletes the dataset",
+            "Adds more data",
+            "Speeds up the GPU"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the role of an optimizer such as Adam?",
+          "options": [
+            "It loads the data",
+            "It updates the weights to minimize the loss, using gradients",
+            "It draws charts",
+            "It exports the model"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "questions": [
+        {
+          "question": "What is Kubernetes?",
+          "options": [
+            "An open-source platform to orchestrate containers",
+            "A programming language",
+            "A database",
+            "A web browser"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What is the smallest deployable unit in Kubernetes?",
+          "options": [
+            "Node",
+            "Pod",
+            "Cluster",
+            "Namespace"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command-line tool is used to talk to a cluster?",
+          "options": [
+            "kubectl",
+            "kubeadmin-cli",
+            "k8run",
+            "dockerctl"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What does a Deployment manage?",
+          "options": [
+            "Only the network",
+            "The desired number of pod replicas and rolling updates",
+            "The cluster hardware",
+            "The DNS"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does a Service provide?",
+          "options": [
+            "A stable network endpoint to reach a set of pods",
+            "A container image",
+            "A disk",
+            "A CPU limit"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a Node?",
+          "options": [
+            "A worker machine (virtual or physical) that runs pods",
+            "A type of secret",
+            "A YAML file",
+            "A container image"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a Namespace used for?",
+          "options": [
+            "Encrypting traffic",
+            "Creating a virtual cluster to isolate resources",
+            "Building images",
+            "Monitoring only"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a ConfigMap used for?",
+          "options": [
+            "Storing non-sensitive configuration data",
+            "Storing passwords only",
+            "Running containers",
+            "Scaling pods"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does the kubelet do?",
+          "options": [
+            "Builds images",
+            "Runs on each node and makes sure the containers of the pods are running",
+            "Stores the cluster state",
+            "Routes external traffic"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What does the Horizontal Pod Autoscaler (HPA) do?",
+          "options": [
+            "Adds nodes manually",
+            "Changes the number of pod replicas based on metrics such as CPU usage",
+            "Updates the Kubernetes version",
+            "Deletes unused images"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "azure",
+      "questions": [
+        {
+          "question": "Which company provides Azure?",
+          "options": [
+            "Amazon",
+            "Microsoft",
+            "Google",
+            "Oracle"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which service provides virtual machines in Azure?",
+          "options": [
+            "Azure Virtual Machines",
+            "Azure Blob Storage",
+            "Azure DevOps",
+            "Azure Monitor"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which Azure service stores unstructured objects such as files and images?",
+          "options": [
+            "Azure SQL",
+            "Blob Storage",
+            "Azure AD",
+            "Azure Functions"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What is a Resource Group?",
+          "options": [
+            "A logical container for related Azure resources",
+            "A type of virtual machine",
+            "A billing account",
+            "A network cable"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which service is Azure's identity and access management service?",
+          "options": [
+            "Azure Blob",
+            "Azure DevOps",
+            "Microsoft Entra ID (Azure AD)",
+            "Azure Monitor"
+          ],
+          "answer": 2,
+          "difficulty": 2
+        },
+        {
+          "question": "Which service runs serverless code in Azure?",
+          "options": [
+            "Azure Functions",
+            "Azure Disk",
+            "Azure Files",
+            "Azure Backup"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does AKS stand for?",
+          "options": [
+            "Azure Key Service",
+            "Azure Kubernetes Service",
+            "Azure Kernel System",
+            "Application Kit Studio"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which service is a managed relational database in Azure?",
+          "options": [
+            "Azure Cosmos DB only",
+            "Azure Queue",
+            "Azure SQL Database",
+            "Azure Front Door"
+          ],
+          "answer": 2,
+          "difficulty": 3
+        },
+        {
+          "question": "What does Azure Monitor do?",
+          "options": [
+            "Collects and analyzes metrics and logs from your resources",
+            "Creates virtual networks",
+            "Hosts websites only",
+            "Manages invoices"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What are Availability Zones?",
+          "options": [
+            "Physically separate locations inside a region, used for resilience",
+            "Billing categories",
+            "Types of storage",
+            "Different Azure subscriptions"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "googlecloud",
+      "questions": [
+        {
+          "question": "What does GCP stand for?",
+          "options": [
+            "General Cloud Provider",
+            "Google Cloud Platform",
+            "Global Computing Protocol",
+            "Google Code Pipeline"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which service provides virtual machines in Google Cloud?",
+          "options": [
+            "Compute Engine",
+            "BigQuery",
+            "Cloud Storage",
+            "Pub/Sub"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which service provides object storage?",
+          "options": [
+            "Cloud SQL",
+            "Cloud Storage",
+            "Cloud Build",
+            "Cloud DNS"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which service runs serverless functions?",
+          "options": [
+            "Cloud Functions",
+            "Compute Engine",
+            "Cloud Armor",
+            "Cloud NAT"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which service is Google Cloud's serverless data warehouse?",
+          "options": [
+            "Cloud Storage",
+            "BigQuery",
+            "Cloud Run",
+            "Firestore"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does GKE stand for?",
+          "options": [
+            "Google Kernel Engine",
+            "Google Kubernetes Engine",
+            "Global Key Exchange",
+            "Google Knowledge Editor"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which service controls who can do what on resources?",
+          "options": [
+            "IAM",
+            "VPC",
+            "CDN",
+            "KMS only"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is Cloud Run?",
+          "options": [
+            "A serverless platform to run containers",
+            "A code editor",
+            "A relational database",
+            "A monitoring dashboard"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is a Project in Google Cloud?",
+          "options": [
+            "An entity that groups resources, billing and permissions",
+            "A type of VM",
+            "A programming language",
+            "A network cable"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is Pub/Sub used for?",
+          "options": [
+            "Asynchronous messaging between services",
+            "Storing images",
+            "Running SQL queries",
+            "Managing DNS"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "terraform",
+      "questions": [
+        {
+          "question": "What is Terraform?",
+          "options": [
+            "An Infrastructure as Code tool",
+            "A programming language",
+            "A web browser",
+            "A database"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which language is used to write Terraform configurations?",
+          "options": [
+            "HCL (HashiCorp Configuration Language)",
+            "Java",
+            "C#",
+            "Assembly"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which file extension do Terraform configuration files use?",
+          "options": [
+            ".tfx",
+            ".terra",
+            ".tf",
+            ".hcl-only"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "What does \"terraform init\" do?",
+          "options": [
+            "Deletes the infrastructure",
+            "Initializes the working directory and downloads providers",
+            "Applies the changes",
+            "Shows the state"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does \"terraform plan\" do?",
+          "options": [
+            "Shows the changes that would be made, without applying them",
+            "Creates the infrastructure immediately",
+            "Destroys everything",
+            "Formats the code"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does \"terraform apply\" do?",
+          "options": [
+            "Only validates the syntax",
+            "Creates or updates the infrastructure to match the configuration",
+            "Downloads Terraform",
+            "Deletes the state file"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a provider?",
+          "options": [
+            "A plugin that lets Terraform talk to an API such as AWS or Azure",
+            "A person who writes the code",
+            "A type of server",
+            "A state backup"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the state file record?",
+          "options": [
+            "The mapping between your configuration and the real infrastructure",
+            "The list of developers",
+            "The cost of the cloud",
+            "The syntax errors"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is a Terraform module?",
+          "options": [
+            "A reusable group of resources",
+            "A cloud region",
+            "A kind of provider",
+            "A log file"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Why use a remote backend with state locking in a team?",
+          "options": [
+            "To share the state and avoid two people changing it at the same time",
+            "To make the code shorter",
+            "To avoid writing providers",
+            "To remove the need for plan"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "ansible",
+      "questions": [
+        {
+          "question": "What is Ansible?",
+          "options": [
+            "An automation tool for configuration management and deployment",
+            "A database",
+            "A programming language",
+            "A web framework"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which format are Ansible playbooks written in?",
+          "options": [
+            "XML",
+            "YAML",
+            "Binary",
+            "CSV"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "How does Ansible usually connect to managed machines?",
+          "options": [
+            "With an agent installed on each machine",
+            "Over SSH, without any agent",
+            "By email",
+            "With Bluetooth"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What is an inventory?",
+          "options": [
+            "A list of managed hosts",
+            "A list of playbooks",
+            "A backup file",
+            "A log file"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a playbook?",
+          "options": [
+            "A file describing tasks to run on hosts",
+            "A type of server",
+            "A password file",
+            "A network cable"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is an Ansible module?",
+          "options": [
+            "A unit of work, such as apt or copy, executed by a task",
+            "A cloud region",
+            "A type of inventory",
+            "A user account"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which command runs a playbook?",
+          "options": [
+            "ansible-run",
+            "ansible-playbook",
+            "playbook-start",
+            "ansible --play"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does idempotence mean?",
+          "options": [
+            "Running a task several times gives the same final result",
+            "Running tasks in parallel",
+            "Tasks always fail",
+            "Tasks need a password"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What are roles?",
+          "options": [
+            "A reusable way to organize tasks, variables and files",
+            "User permissions in Linux",
+            "Types of hosts",
+            "Cloud accounts"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is Ansible Vault used for?",
+          "options": [
+            "Encrypting sensitive data such as passwords",
+            "Compressing playbooks",
+            "Monitoring servers",
+            "Creating virtual machines"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "jenkins",
+      "questions": [
+        {
+          "question": "What is Jenkins?",
+          "options": [
+            "An open-source automation server for CI/CD",
+            "A database",
+            "A programming language",
+            "A cloud provider"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "Which language is Jenkins written in?",
+          "options": [
+            "Python",
+            "Java",
+            "Go",
+            "Ruby"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What does CI stand for?",
+          "options": [
+            "Code Inspection",
+            "Continuous Integration",
+            "Cloud Infrastructure",
+            "Central Interface"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What is a Jenkinsfile?",
+          "options": [
+            "A file that defines the pipeline as code",
+            "A log file",
+            "A plugin",
+            "A user database"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which two syntaxes exist for Jenkins pipelines?",
+          "options": [
+            "Declarative and Scripted",
+            "Simple and Complex",
+            "Static and Dynamic",
+            "Fast and Slow"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a \"stage\" in a pipeline?",
+          "options": [
+            "A logical step such as Build, Test or Deploy",
+            "A user",
+            "A server room",
+            "A plugin"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is an agent (node) in Jenkins?",
+          "options": [
+            "A machine where pipeline steps run",
+            "A person who approves builds",
+            "A type of plugin",
+            "A Git branch"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "How can a build start automatically after a code push?",
+          "options": [
+            "With a webhook or SCM polling",
+            "Only by clicking a button",
+            "By restarting the server",
+            "It is impossible"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What are Jenkins plugins?",
+          "options": [
+            "Extensions that add features to Jenkins",
+            "Test files",
+            "Docker images",
+            "Git commits"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "Where should secrets such as passwords be stored in Jenkins?",
+          "options": [
+            "In the Jenkinsfile in plain text",
+            "In the Jenkins Credentials store",
+            "In a public README",
+            "In the build log"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "questions": [
+        {
+          "question": "What is GitHub?",
+          "options": [
+            "A platform that hosts Git repositories with collaboration features",
+            "A programming language",
+            "A database",
+            "An operating system"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What is a pull request?",
+          "options": [
+            "A request to download a file",
+            "A proposal to merge changes from one branch into another, with review",
+            "A bug report",
+            "A backup"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What is a fork?",
+          "options": [
+            "A deleted repository",
+            "A personal copy of another repository",
+            "A type of commit",
+            "A merge conflict"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "What are GitHub Actions?",
+          "options": [
+            "Automation workflows for CI/CD and other tasks",
+            "Social media posts",
+            "Code editors",
+            "Billing plans"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Where are GitHub Actions workflows stored?",
+          "options": [
+            "In YAML files in .github/workflows",
+            "In the Settings page only",
+            "In the README",
+            "In a database"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a GitHub issue?",
+          "options": [
+            "A way to track tasks, bugs and ideas",
+            "A security breach",
+            "A type of branch",
+            "A deployment"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is the README.md file for?",
+          "options": [
+            "Describing the project",
+            "Storing passwords",
+            "Compiling the code",
+            "Listing commits"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What can branch protection rules require?",
+          "options": [
+            "Reviews and passing status checks before merging",
+            "Nothing, they are decorative",
+            "Deleting old branches",
+            "Using a specific editor"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does Dependabot do?",
+          "options": [
+            "Opens pull requests to update outdated or vulnerable dependencies",
+            "Writes code for you",
+            "Deletes repositories",
+            "Hosts websites"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What are GitHub Secrets used for?",
+          "options": [
+            "Storing encrypted sensitive values for workflows",
+            "Hiding repositories from the owner",
+            "Writing private issues",
+            "Encrypting commits"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "bash",
+      "questions": [
+        {
+          "question": "What does the first line \"#!/bin/bash\" do?",
+          "options": [
+            "It is a comment with no effect",
+            "It tells the system to run the script with Bash",
+            "It imports a library",
+            "It deletes the script"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "How do you assign a variable in Bash?",
+          "options": [
+            "name = \"value\"",
+            "name=\"value\"",
+            "var name := \"value\"",
+            "let name -> \"value\""
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which command prints text on the screen?",
+          "options": [
+            "print",
+            "echo",
+            "say",
+            "out"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "How do you read the first argument passed to a script?",
+          "options": [
+            "$1",
+            "$first",
+            "%1",
+            "arg[0]"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does $? contain?",
+          "options": [
+            "The process ID",
+            "The exit status of the last command",
+            "The current user",
+            "The script name"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "How do you make a script executable?",
+          "options": [
+            "chmod +x script.sh",
+            "exec script.sh",
+            "run script.sh",
+            "make script.sh"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "Which syntax is a correct for loop?",
+          "options": [
+            "for i in 1 2 3; do echo $i; done",
+            "for (i = 0; i < 3; i++)",
+            "foreach i in 1 2 3 { }",
+            "loop 1 to 3"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does \"set -e\" do?",
+          "options": [
+            "Exits the script immediately if a command fails",
+            "Enables colors",
+            "Edits the script",
+            "Sets an environment variable"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the difference between single and double quotes?",
+          "options": [
+            "Double quotes expand variables, single quotes keep the text literal",
+            "They are identical",
+            "Single quotes expand variables",
+            "Double quotes are only for numbers"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does \"cmd1 && cmd2\" do?",
+          "options": [
+            "Runs cmd2 only if cmd1 succeeds",
+            "Runs both at the same time",
+            "Runs cmd2 only if cmd1 fails",
+            "Pipes cmd1 into cmd2"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "questions": [
+        {
+          "question": "Who created the C language?",
+          "options": [
+            "Bjarne Stroustrup",
+            "Dennis Ritchie",
+            "James Gosling",
+            "Guido van Rossum"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which function prints formatted text to the console?",
+          "options": [
+            "print()",
+            "printf()",
+            "echo()",
+            "write()"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which header file is needed for printf?",
+          "options": [
+            "<stdlib.h>",
+            "<math.h>",
+            "<stdio.h>",
+            "<string.h>"
+          ],
+          "answer": 2,
+          "difficulty": 1
+        },
+        {
+          "question": "What is a pointer?",
+          "options": [
+            "A variable that stores a memory address",
+            "A type of loop",
+            "A function",
+            "A comment"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does sizeof return?",
+          "options": [
+            "The size in bytes of a type or variable",
+            "The number of lines",
+            "The value of a pointer",
+            "The length of a string"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "How is a string represented in C?",
+          "options": [
+            "As a special String type",
+            "As an array of chars ending with the null character '\\0'",
+            "As an integer",
+            "As a struct of two numbers"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What does malloc do?",
+          "options": [
+            "Frees memory",
+            "Dynamically allocates memory on the heap",
+            "Copies a string",
+            "Opens a file"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "What happens if you allocate with malloc but never call free?",
+          "options": [
+            "Nothing, ever",
+            "A memory leak",
+            "A compile error",
+            "The program runs faster"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is a segmentation fault?",
+          "options": [
+            "A syntax error",
+            "A crash caused by accessing memory the program is not allowed to access",
+            "A slow loop",
+            "A missing header"
+          ],
+          "answer": 1,
+          "difficulty": 3
+        },
+        {
+          "question": "What is the main difference between stack and heap memory?",
+          "options": [
+            "Stack memory is managed automatically and is fast, heap memory is managed manually",
+            "They are the same",
+            "Heap memory is managed automatically",
+            "The stack is only for strings"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "id": "cplusplus",
+      "questions": [
+        {
+          "question": "C++ is an extension of which language?",
+          "options": [
+            "Java",
+            "C",
+            "Python",
+            "Pascal"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which object is used to print to the console?",
+          "options": [
+            "std::print",
+            "std::cout",
+            "System.out",
+            "console.log"
+          ],
+          "answer": 1,
+          "difficulty": 1
+        },
+        {
+          "question": "Which header is needed for std::cout?",
+          "options": [
+            "<iostream>",
+            "<stdio>",
+            "<console>",
+            "<output.h>"
+          ],
+          "answer": 0,
+          "difficulty": 1
+        },
+        {
+          "question": "What is a class?",
+          "options": [
+            "A blueprint that combines data and functions",
+            "A type of loop",
+            "A compiler option",
+            "A comment style"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a reference (&)?",
+          "options": [
+            "A copy of a value",
+            "An alias for an existing variable",
+            "A pointer to a function only",
+            "A constant"
+          ],
+          "answer": 1,
+          "difficulty": 2
+        },
+        {
+          "question": "Which STL container is a dynamic array?",
+          "options": [
+            "std::vector",
+            "std::map",
+            "std::pair",
+            "std::queue"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What is a constructor?",
+          "options": [
+            "A special method called when an object is created",
+            "A method that deletes an object",
+            "A global variable",
+            "A header file"
+          ],
+          "answer": 0,
+          "difficulty": 2
+        },
+        {
+          "question": "What does the virtual keyword enable?",
+          "options": [
+            "Runtime polymorphism",
+            "Faster compilation",
+            "Static variables",
+            "Multi-threading"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What is RAII?",
+          "options": [
+            "Resource Acquisition Is Initialization: resources are tied to the lifetime of objects",
+            "A debugging tool",
+            "A type of template",
+            "A compiler flag"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        },
+        {
+          "question": "What does std::unique_ptr do?",
+          "options": [
+            "Automatically frees the memory it owns when it goes out of scope",
+            "Shares ownership between many pointers",
+            "Disables memory allocation",
+            "Converts pointers into integers"
+          ],
+          "answer": 0,
+          "difficulty": 3
+        }
+      ]
+    }
+  ],
+  "demoOpportunities": [
+    {
+      "id": "demo-1",
+      "title": "Cloud Engineer Intern",
+      "company": "Nimbus Cloud Labs",
+      "location": "Paris, France",
+      "remote": false,
+      "type": "internship",
+      "tags": [
+        "AWS",
+        "Terraform",
+        "Linux"
+      ],
+      "url": "",
+      "postedAt": "2026-12-07T18:18:28.128Z",
+      "source": "Demo",
+      "summary": "Help the platform team automate cloud infrastructure with Terraform and monitor AWS workloads."
+    },
+    {
+      "id": "demo-2",
+      "title": "Cybersecurity Intern (SOC)",
+      "company": "Sentinel Secure",
+      "location": "Lyon, France",
+      "remote": false,
+      "type": "internship",
+      "tags": [
+        "SIEM",
+        "Linux",
+        "Networking"
+      ],
+      "url": "",
+      "postedAt": "2026-12-06T18:18:28.129Z",
+      "source": "Demo",
+      "summary": "Join the security operations center: analyze alerts, investigate incidents and improve detection rules."
+    },
+    {
+      "id": "demo-3",
+      "title": "Frontend Developer Intern (Angular)",
+      "company": "Pixel & Co",
+      "location": "Remote, Europe",
+      "remote": true,
+      "type": "internship",
+      "tags": [
+        "Angular",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "url": "",
+      "postedAt": "2026-12-05T18:18:28.129Z",
+      "source": "Demo",
+      "summary": "Build reusable Angular components and dashboards for a product used by thousands of customers."
+    },
+    {
+      "id": "demo-4",
+      "title": "Data Science Intern",
+      "company": "Datawise",
+      "location": "Montréal, Canada",
+      "remote": false,
+      "type": "internship",
+      "tags": [
+        "Python",
+        "Pandas",
+        "SQL"
+      ],
+      "url": "",
+      "postedAt": "2026-12-04T18:18:28.129Z",
+      "source": "Demo",
+      "summary": "Clean datasets, build dashboards and prototype machine learning models with the analytics team."
+    },
+    {
+      "id": "demo-5",
+      "title": "DevOps Intern",
+      "company": "Pipeline Factory",
+      "location": "Berlin, Germany",
+      "remote": false,
+      "type": "internship",
+      "tags": [
+        "Docker",
+        "Kubernetes",
+        "Jenkins"
+      ],
+      "url": "",
+      "postedAt": "2026-12-03T18:18:28.129Z",
+      "source": "Demo",
+      "summary": "Improve CI/CD pipelines and containerize services running on a Kubernetes cluster."
+    },
+    {
+      "id": "demo-6",
+      "title": "Mobile Developer Intern (Flutter)",
+      "company": "Appforge",
+      "location": "Remote, Worldwide",
+      "remote": true,
+      "type": "internship",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Firebase"
+      ],
+      "url": "",
+      "postedAt": "2026-12-02T18:18:28.129Z",
+      "source": "Demo",
+      "summary": "Develop features for a cross-platform mobile app and write widget tests."
+    },
+    {
+      "id": "demo-7",
+      "title": "Backend Java Intern",
+      "company": "Bankly Tech",
+      "location": "Brussels, Belgium",
+      "remote": false,
+      "type": "internship",
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "url": "",
+      "postedAt": "2026-11-30T18:18:28.129Z",
+      "source": "Demo",
+      "summary": "Work on REST APIs for payment services with Spring Boot and PostgreSQL."
+    },
+    {
+      "id": "demo-8",
+      "title": "AI Research Intern",
+      "company": "Neuron Lab",
+      "location": "Zurich, Switzerland",
+      "remote": false,
+      "type": "internship",
+      "tags": [
+        "Python",
+        "TensorFlow",
+        "Machine Learning"
+      ],
+      "url": "",
+      "postedAt": "2026-11-28T18:18:28.129Z",
+      "source": "Demo",
+      "summary": "Run experiments on deep learning models and help write a research paper."
+    }
+  ],
+  "officialCertifications": [
+    {
+      "id": "cert-python-pcep",
+      "title": "PCEP – Certified Entry-Level Python Programmer",
+      "provider": "Python Institute",
+      "level": "Entry",
+      "url": "https://pythoninstitute.org/pcep",
+      "tags": [
+        "python",
+        "programming",
+        "data science",
+        "artificial intelligence",
+        "backend"
+      ]
+    },
+    {
+      "id": "cert-python-pcap",
+      "title": "PCAP – Certified Associate in Python Programming",
+      "provider": "Python Institute",
+      "level": "Associate",
+      "url": "https://pythoninstitute.org/pcap",
+      "tags": [
+        "python",
+        "django",
+        "fastapi",
+        "pandas",
+        "artificial intelligence"
+      ]
+    },
+    {
+      "id": "cert-tensorflow-dev",
+      "title": "DeepLearning.AI TensorFlow Developer Professional Certificate",
+      "provider": "DeepLearning.AI",
+      "level": "Professional",
+      "url": "https://www.deeplearning.ai/courses/tensorflow-developer-professional-certificate/",
+      "tags": [
+        "tensorflow",
+        "python",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "data science"
+      ]
+    },
+    {
+      "id": "cert-pytorch-ml",
+      "title": "Machine Learning Specialization",
+      "provider": "DeepLearning.AI & Stanford Online",
+      "level": "Intermediate",
+      "url": "https://www.deeplearning.ai/courses/machine-learning-specialization/",
+      "tags": [
+        "pytorch",
+        "tensorflow",
+        "python",
+        "artificial intelligence",
+        "data science"
+      ]
+    },
+    {
+      "id": "cert-google-data-analytics",
+      "title": "Google Data Analytics Professional Certificate",
+      "provider": "Google Career Certificates",
+      "level": "Professional",
+      "url": "https://grow.google/certificates/data-analytics/",
+      "tags": [
+        "pandas",
+        "sql",
+        "data science",
+        "python",
+        "critical thinking"
+      ]
+    },
+    {
+      "id": "cert-microsoft-dp100",
+      "title": "Microsoft Certified: Azure Data Scientist Associate (DP-100)",
+      "provider": "Microsoft",
+      "level": "Associate",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-scientist/",
+      "tags": [
+        "data science",
+        "python",
+        "pytorch",
+        "tensorflow",
+        "azure",
+        "artificial intelligence"
+      ]
+    },
+    {
+      "id": "cert-aws-saa",
+      "title": "AWS Certified Solutions Architect – Associate",
+      "provider": "Amazon Web Services",
+      "level": "Associate",
+      "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+      "tags": [
+        "aws",
+        "cloud computing",
+        "cloud",
+        "networking",
+        "linux",
+        "docker"
+      ]
+    },
+    {
+      "id": "cert-aws-ccp",
+      "title": "AWS Certified Cloud Practitioner",
+      "provider": "Amazon Web Services",
+      "level": "Foundational",
+      "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+      "tags": [
+        "aws",
+        "cloud computing",
+        "cloud"
+      ]
+    },
+    {
+      "id": "cert-azure-az900",
+      "title": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+      "provider": "Microsoft",
+      "level": "Foundational",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+      "tags": [
+        "microsoft azure",
+        "azure",
+        "cloud computing",
+        "cloud"
+      ]
+    },
+    {
+      "id": "cert-gcp-ace",
+      "title": "Google Cloud Associate Cloud Engineer",
+      "provider": "Google Cloud",
+      "level": "Associate",
+      "url": "https://cloud.google.com/learn/certification/cloud-engineer",
+      "tags": [
+        "google cloud",
+        "gcp",
+        "cloud computing",
+        "kubernetes",
+        "docker"
+      ]
+    },
+    {
+      "id": "cert-cncf-cka",
+      "title": "Certified Kubernetes Administrator (CKA)",
+      "provider": "Cloud Native Computing Foundation",
+      "level": "Professional",
+      "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+      "tags": [
+        "kubernetes",
+        "docker",
+        "devops",
+        "linux",
+        "cloud computing"
+      ]
+    },
+    {
+      "id": "cert-docker-dca",
+      "title": "Docker Certified Associate (DCA)",
+      "provider": "Mirantis / Docker",
+      "level": "Associate",
+      "url": "https://training.mirantis.com/certification/dca-certification-exam/",
+      "tags": [
+        "docker",
+        "devops",
+        "kubernetes",
+        "linux"
+      ]
+    },
+    {
+      "id": "cert-hashicorp-terraform",
+      "title": "HashiCorp Certified: Terraform Associate",
+      "provider": "HashiCorp",
+      "level": "Associate",
+      "url": "https://developer.hashicorp.com/certifications/infrastructure-automation",
+      "tags": [
+        "terraform",
+        "aws",
+        "azure",
+        "cloud computing",
+        "devops"
+      ]
+    },
+    {
+      "id": "cert-linux-lfcs",
+      "title": "Linux Foundation Certified System Administrator (LFCS)",
+      "provider": "Linux Foundation",
+      "level": "Associate",
+      "url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-system-administrator-lfcs/",
+      "tags": [
+        "linux",
+        "bash",
+        "devops",
+        "networking",
+        "ansible"
+      ]
+    },
+    {
+      "id": "cert-redhat-ansible",
+      "title": "Red Hat Certified Specialist in Developing Automation with Ansible",
+      "provider": "Red Hat",
+      "level": "Specialist",
+      "url": "https://www.redhat.com/en/services/certification/rhcs-developing-automation-ansible-automation-platform",
+      "tags": [
+        "ansible",
+        "linux",
+        "devops",
+        "bash"
+      ]
+    },
+    {
+      "id": "cert-jenkins-cje",
+      "title": "Certified Jenkins Engineer (CJE)",
+      "provider": "CloudBees",
+      "level": "Associate",
+      "url": "https://www.cloudbees.com/jenkins/certification",
+      "tags": [
+        "jenkins",
+        "devops",
+        "git"
+      ]
+    },
+    {
+      "id": "cert-comptia-sec",
+      "title": "CompTIA Security+",
+      "provider": "CompTIA",
+      "level": "Associate",
+      "url": "https://www.comptia.org/certifications/security",
+      "tags": [
+        "cybersecurity",
+        "networking",
+        "linux",
+        "security"
+      ]
+    },
+    {
+      "id": "cert-isc2-cc",
+      "title": "ISC2 Certified in Cybersecurity (CC)",
+      "provider": "ISC2",
+      "level": "Entry",
+      "url": "https://www.isc2.org/certifications/cc",
+      "tags": [
+        "cybersecurity",
+        "networking",
+        "security"
+      ]
+    },
+    {
+      "id": "cert-cisco-ccna",
+      "title": "Cisco Certified Network Associate (CCNA)",
+      "provider": "Cisco",
+      "level": "Associate",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+      "tags": [
+        "networking",
+        "cybersecurity",
+        "linux",
+        "cloud computing"
+      ]
+    },
+    {
+      "id": "cert-meta-frontend",
+      "title": "Meta Front-End Developer Professional Certificate",
+      "provider": "Meta",
+      "level": "Professional",
+      "url": "https://www.coursera.org/professional-certificates/meta-front-end-developer",
+      "tags": [
+        "javascript",
+        "html",
+        "css",
+        "react",
+        "figma",
+        "git",
+        "web development"
+      ]
+    },
+    {
+      "id": "cert-fcc-js",
+      "title": "JavaScript Algorithms and Data Structures Certification",
+      "provider": "freeCodeCamp",
+      "level": "Foundational",
+      "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/",
+      "tags": [
+        "javascript",
+        "typescript",
+        "nodejs",
+        "angular",
+        "react",
+        "web development"
+      ]
+    },
+    {
+      "id": "cert-fcc-rwd",
+      "title": "Responsive Web Design Certification",
+      "provider": "freeCodeCamp",
+      "level": "Foundational",
+      "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+      "tags": [
+        "html",
+        "css",
+        "tailwindcss",
+        "bootstrap",
+        "web development"
+      ]
+    },
+    {
+      "id": "cert-openjs-node",
+      "title": "OpenJS Node.js Application Developer (JSNAD)",
+      "provider": "OpenJS Foundation / Linux Foundation",
+      "level": "Professional",
+      "url": "https://training.linuxfoundation.org/certification/jsnad/",
+      "tags": [
+        "nodejs",
+        "javascript",
+        "typescript",
+        "web development"
+      ]
+    },
+    {
+      "id": "cert-angular-dev",
+      "title": "Angular Certified Developer (Certificates.dev)",
+      "provider": "Certificates.dev",
+      "level": "Associate",
+      "url": "https://certificates.dev/angular",
+      "tags": [
+        "angular",
+        "typescript",
+        "javascript",
+        "web development"
+      ]
+    },
+    {
+      "id": "cert-oracle-java",
+      "title": "Oracle Certified Professional: Java SE Developer",
+      "provider": "Oracle",
+      "level": "Professional",
+      "url": "https://education.oracle.com/java-se-certification",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "backend"
+      ]
+    },
+    {
+      "id": "cert-vmware-spring",
+      "title": "Spring Certified Professional",
+      "provider": "Broadcom / Spring Academy",
+      "level": "Professional",
+      "url": "https://spring.academy/learning-paths",
+      "tags": [
+        "spring boot",
+        "spring",
+        "java",
+        "backend"
+      ]
+    },
+    {
+      "id": "cert-oracle-sql",
+      "title": "Oracle Database SQL Certified Associate",
+      "provider": "Oracle",
+      "level": "Associate",
+      "url": "https://education.oracle.com/oracle-database-sql-certified-associate/trackp_457",
+      "tags": [
+        "sql",
+        "postgresql",
+        "database",
+        "data science"
+      ]
+    },
+    {
+      "id": "cert-postgres-edb",
+      "title": "EDB PostgreSQL Associate Certification",
+      "provider": "EDB",
+      "level": "Associate",
+      "url": "https://www.enterprisedb.com/training-and-certification",
+      "tags": [
+        "postgresql",
+        "sql",
+        "database"
+      ]
+    },
+    {
+      "id": "cert-mongodb-dev",
+      "title": "MongoDB Associate Developer",
+      "provider": "MongoDB University",
+      "level": "Associate",
+      "url": "https://learn.mongodb.com/pages/certification-program",
+      "tags": [
+        "mongodb",
+        "nodejs",
+        "database"
+      ]
+    },
+    {
+      "id": "cert-android-kotlin",
+      "title": "Associate Android Developer (Kotlin)",
+      "provider": "Google Developers",
+      "level": "Associate",
+      "url": "https://developers.google.com/certification/associate-android-developer",
+      "tags": [
+        "kotlin",
+        "flutter",
+        "mobile development"
+      ]
+    },
+    {
+      "id": "cert-google-ux",
+      "title": "Google UX Design Professional Certificate",
+      "provider": "Google Career Certificates",
+      "level": "Professional",
+      "url": "https://grow.google/certificates/ux-design/",
+      "tags": [
+        "figma",
+        "css",
+        "html",
+        "mobile development",
+        "web development"
+      ]
+    },
+    {
+      "id": "cert-postman-api",
+      "title": "Postman API Fundamentals Student Expert",
+      "provider": "Postman Academy",
+      "level": "Foundational",
+      "url": "https://academy.postman.com/",
+      "tags": [
+        "postman",
+        "nodejs",
+        "spring boot",
+        "fastapi",
+        "django"
+      ]
+    },
+    {
+      "id": "cert-github-foundations",
+      "title": "GitHub Foundations Certification",
+      "provider": "GitHub",
+      "level": "Foundational",
+      "url": "https://resources.github.com/learn/certifications/",
+      "tags": [
+        "git",
+        "github",
+        "devops"
+      ]
+    },
+    {
+      "id": "cert-atlassian-jira",
+      "title": "Atlassian Certified Jira Project Administrator (ACP-JCA)",
+      "provider": "Atlassian University",
+      "level": "Associate",
+      "url": "https://university.atlassian.com/student/catalog",
+      "tags": [
+        "jira",
+        "management",
+        "leadership"
+      ]
+    },
+    {
+      "id": "cert-pmi-capm",
+      "title": "Certified Associate in Project Management (CAPM)",
+      "provider": "Project Management Institute (PMI)",
+      "level": "Associate",
+      "url": "https://www.pmi.org/certifications/certified-associate-capm",
+      "tags": [
+        "leadership",
+        "communication",
+        "teamwork",
+        "time management",
+        "jira",
+        "management"
+      ]
+    },
+    {
+      "id": "cert-scrum-psm",
+      "title": "Professional Scrum Master I (PSM I)",
+      "provider": "Scrum.org",
+      "level": "Associate",
+      "url": "https://www.scrum.org/assessments/professional-scrum-master-i-certification",
+      "tags": [
+        "leadership",
+        "teamwork",
+        "communication",
+        "time management",
+        "jira",
+        "management"
+      ]
+    },
+    {
+      "id": "cert-google-pm",
+      "title": "Google Project Management Professional Certificate",
+      "provider": "Google Career Certificates",
+      "level": "Professional",
+      "url": "https://grow.google/certificates/project-management/",
+      "tags": [
+        "leadership",
+        "communication",
+        "teamwork",
+        "time management",
+        "problem solving",
+        "critical thinking"
+      ]
+    }
+  ],
+  "studyLevels": [
+    {
+      "id": "bac",
+      "value": "bac",
+      "label": "High school diploma"
+    },
+    {
+      "id": "licence",
+      "value": "licence",
+      "label": "Bachelor's degree"
+    },
+    {
+      "id": "master",
+      "value": "master",
+      "label": "Master's degree"
+    },
+    {
+      "id": "ingenieur",
+      "value": "ingenieur",
+      "label": "Engineering degree"
+    },
+    {
+      "id": "doctorat",
+      "value": "doctorat",
+      "label": "PhD"
+    }
+  ],
+  "studyYears": [
+    {
+      "id": "1",
+      "value": 1,
+      "label": "1st year"
+    },
+    {
+      "id": "2",
+      "value": 2,
+      "label": "2nd year"
+    },
+    {
+      "id": "3",
+      "value": 3,
+      "label": "3rd year"
+    },
+    {
+      "id": "4",
+      "value": 4,
+      "label": "4th year"
+    },
+    {
+      "id": "5",
+      "value": 5,
+      "label": "5th year"
+    }
+  ],
+  "universities": [
+    {
+      "id": "1",
+      "name": "ISIMS – Higher Institute of Computer Science and Multimedia of Sfax"
+    },
+    {
+      "id": "2",
+      "name": "ENIS – National School of Engineers of Sfax"
+    },
+    {
+      "id": "3",
+      "name": "ENET'Com – National School of Electronics and Telecommunications of Sfax"
+    },
+    {
+      "id": "4",
+      "name": "FSS – Faculty of Sciences of Sfax"
+    },
+    {
+      "id": "5",
+      "name": "ENIT – National Engineering School of Tunis"
+    },
+    {
+      "id": "6",
+      "name": "ENSI – National School of Computer Science"
+    },
+    {
+      "id": "7",
+      "name": "INSAT – National Institute of Applied Science and Technology"
+    },
+    {
+      "id": "8",
+      "name": "SUP'COM – Higher School of Communications of Tunis"
+    },
+    {
+      "id": "9",
+      "name": "FST – Faculty of Sciences of Tunis"
+    },
+    {
+      "id": "10",
+      "name": "ISI – Higher Institute of Computer Science (Ariana)"
+    },
+    {
+      "id": "11",
+      "name": "ESPRIT – Private Higher School of Engineering and Technology"
+    },
+    {
+      "id": "12",
+      "name": "Tek-Up University"
+    },
+    {
+      "id": "13",
+      "name": "ISSAT Gafsa – Higher Institute of Applied Sciences and Technology of Gafsa"
+    },
+    {
+      "id": "14",
+      "name": "ISSAT Sousse – Higher Institute of Applied Sciences and Technology of Sousse"
+    },
+    {
+      "id": "15",
+      "name": "ENISo – National School of Engineers of Sousse"
+    },
+    {
+      "id": "16",
+      "name": "ENIM – National School of Engineers of Monastir"
+    },
+    {
+      "id": "17",
+      "name": "ISIMM – Higher Institute of Computer Science and Mathematics of Monastir"
+    },
+    {
+      "id": "18",
+      "name": "ENIG – National School of Engineers of Gabès"
+    },
+    {
+      "id": "19",
+      "name": "ISIMG – Higher Institute of Computer Science and Multimedia of Gabès"
+    }
+  ]
+}

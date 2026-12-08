@@ -1,8 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { SKILL_CATALOG } from '../../core/data/skill-catalog';
 import {
   ResourceCategory,
   ResourceSourceStatus,
@@ -12,6 +11,7 @@ import {
 } from '../../core/models/roadmap.model';
 import { CatalogSkill } from '../../core/models/skill.model';
 import { CareerSelectionService } from '../../core/services/career-selection.service';
+import { DataCatalogService } from '../../core/services/data-catalog.service';
 import { ProgressService } from '../../core/services/progress.service';
 import { RoadmapService } from '../../core/services/roadmap.service';
 import { SettingsService } from '../../core/services/settings.service';
@@ -36,6 +36,7 @@ export class RoadmapPage implements OnInit {
   private roadmapService = inject(RoadmapService);
   private progressService = inject(ProgressService);
   private selectionService = inject(CareerSelectionService);
+  private dataCatalog = inject(DataCatalogService);
   private settingsService = inject(SettingsService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -240,9 +241,13 @@ export class RoadmapPage implements OnInit {
       });
   }
 
+  private skillCatalog = toSignal(this.dataCatalog.getSkillCatalog(), {
+    initialValue: [] as CatalogSkill[],
+  });
+
   catalogEntry(skill: RoadmapSkill): CatalogSkill | undefined {
     const lower = skill.name.trim().toLowerCase();
-    return SKILL_CATALOG.find(
+    return this.skillCatalog().find(
       (c) => c.id === skill.id || c.name.toLowerCase() === lower,
     );
   }

@@ -5,6 +5,7 @@ import { firstValueFrom, of } from 'rxjs';
 import { vi } from 'vitest';
 import { CareerSelection } from '../models/career-selection.model';
 import { CareerService } from './career.service';
+import { DataCatalogService } from './data-catalog.service';
 import { LearningResourcesService, SkillResourcesBundle } from './learning-resources.service';
 import { RoadmapService } from './roadmap.service';
 import { SkillService } from './skill.service';
@@ -77,6 +78,34 @@ describe('RoadmapService', () => {
       getEscoForCareer: vi.fn(() => of(null)),
       getOccupation: vi.fn(() => of(null)),
     };
+    const mockDataCatalog = {
+      getCareers: vi.fn(() =>
+        of([
+          {
+            id: 'frontend-developer',
+            title: 'Frontend Developer',
+            emoji: '🎨',
+            domain: 'Web Development',
+            description: 'Builds UI',
+            requiredSkills: [],
+          },
+          {
+            id: 'mobile-developer',
+            title: 'Mobile Developer',
+            emoji: '📱',
+            domain: 'Mobile Development',
+            description: 'Builds mobile apps',
+            requiredSkills: [],
+          },
+        ]),
+      ),
+      getSkillCatalog: vi.fn(() =>
+        of([
+          { id: 'angular', name: 'Angular', category: 'technical' },
+          { id: 'typescript', name: 'TypeScript', category: 'technical' },
+        ]),
+      ),
+    };
 
     TestBed.configureTestingModule({
       providers: [
@@ -84,6 +113,7 @@ describe('RoadmapService', () => {
         provideHttpClientTesting(),
         { provide: LearningResourcesService, useValue: mockResources },
         { provide: CareerService, useValue: mockCareerService },
+        { provide: DataCatalogService, useValue: mockDataCatalog },
       ],
     });
 

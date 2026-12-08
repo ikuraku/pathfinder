@@ -1,6 +1,8 @@
-import { Component, HostListener, computed, input, output, signal } from '@angular/core';
+import { Component, HostListener, computed, inject, input, output, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { QuizQuestion } from '../../../core/models/quiz.model';
 import { CatalogSkill, SkillLevel } from '../../../core/models/skill.model';
-import { SKILL_QUIZZES } from '../../../core/data/skill-quizzes';
+import { DataCatalogService } from '../../../core/services/data-catalog.service';
 import { PreparedQuestion, levelFromScore, prepareQuiz } from '../../../core/utils/quiz.util';
 import { SkillLogo } from '../../../shared/components/skill-logo/skill-logo';
 
@@ -18,6 +20,10 @@ type Step = 'intro' | 'quiz' | 'manual' | 'result';
   templateUrl: './skill-test-dialog.html',
 })
 export class SkillTestDialog {
+  private quizzes = toSignal(inject(DataCatalogService).getSkillQuizzes(), {
+    initialValue: {} as Record<string, QuizQuestion[]>,
+  });
+
   skill = input.required<CatalogSkill>();
   completed = output<TestOutcome>();
   closed = output<void>();
@@ -38,8 +44,8 @@ export class SkillTestDialog {
     { value: 4, label: 'Expert', hint: 'I could teach it to others' },
   ];
 
-  hasQuiz = computed(() => !!SKILL_QUIZZES[this.skill().id]);
-  quizLength = computed(() => SKILL_QUIZZES[this.skill().id]?.length ?? 0);
+  hasQuiz = computed(() => !!this.quizzes()[this.skill().id]);
+  quizLength = computed(() => this.quizzes()[this.skill().id]?.length ?? 0);
 
   // Skills without a test go straight to the manual choice
   view = computed<Step>(() =>
@@ -78,7 +84,9 @@ export class SkillTestDialog {
   }
 
   start(): void {
-    const prepared = prepareQuiz(SKILL_QUIZZES[this.skill().id]);
+    const questions = this.quizzes()[this.skill().id];
+    if (!questions?.length) return;
+    const prepared = prepareQuiz(questions);
     this.questions.set(prepared);
     this.answers.set(prepared.map(() => null));
     this.current.set(0);

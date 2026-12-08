@@ -18,6 +18,7 @@ import {
 } from '../models/roadmap-skill.model';
 import { containsWord, safeUrl, stripHtml, truncate } from '../utils/opportunity.util';
 import { CareerService, EscoSkillDetail } from './career.service';
+import { DataCatalogService, OfficialCertification } from './data-catalog.service';
 import { StorageService } from './storage.service';
 
 export interface SkillResourcesBundle {
@@ -127,9 +128,10 @@ const DEVTO_TAG_ALIASES: Record<string, string> = {
 export class LearningResourcesService {
   private http = inject(HttpClient);
   private careerService = inject(CareerService);
+  private dataCatalog = inject(DataCatalogService);
   private storage = inject(StorageService);
 
-  private officialCerts$: Observable<OfficialCertificationRaw[]> | null = null;
+  private officialCerts$: Observable<OfficialCertification[]> | null = null;
 
   /**
    * Fetch real learning resources from external APIs for a specific skill and target career.
@@ -728,14 +730,9 @@ export class LearningResourcesService {
     );
   }
 
-  private loadOfficialCertifications(): Observable<OfficialCertificationRaw[]> {
+  private loadOfficialCertifications(): Observable<OfficialCertification[]> {
     if (!this.officialCerts$) {
-      this.officialCerts$ = this.http
-        .get<OfficialCertificationRaw[]>('/data/official-certifications.json')
-        .pipe(
-          catchError(() => of([] as OfficialCertificationRaw[])),
-          shareReplay(1),
-        );
+      this.officialCerts$ = this.dataCatalog.getOfficialCertifications().pipe(shareReplay(1));
     }
     return this.officialCerts$;
   }

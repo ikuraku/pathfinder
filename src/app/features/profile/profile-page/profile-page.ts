@@ -2,8 +2,14 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProfileService } from '../../../core/services/profile.service';
+import {
+  DataCatalogService,
+  StudyLevelOption,
+  StudyYearOption,
+} from '../../../core/services/data-catalog.service';
 import { StudyLevel, StudyYear, UserProfile } from '../../../core/models/user-profile.model';
 import { ProfileOverview } from '../profile-overview/profile-overview';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-profile-page',
@@ -11,8 +17,10 @@ import { ProfileOverview } from '../profile-overview/profile-overview';
   templateUrl: './profile-page.html',
 })
 export class ProfilePage {
+  private router = inject(Router);
   private fb = inject(FormBuilder);
   private profileService = inject(ProfileService);
+  private dataCatalog = inject(DataCatalogService);
 
   profile = toSignal(this.profileService.profile$, {
     initialValue: this.profileService.snapshot,
@@ -24,43 +32,27 @@ export class ProfilePage {
   // The form is shown when there is no profile yet, or when the user clicks "Edit"
   showForm = computed(() => !this.profile() || this.editing());
 
-  studyLevels: { value: StudyLevel; label: string }[] = [
-    { value: 'bac', label: 'High school diploma' },
-    { value: 'licence', label: "Bachelor's degree" },
-    { value: 'master', label: "Master's degree" },
-    { value: 'ingenieur', label: 'Engineering degree' },
-    { value: 'doctorat', label: 'PhD' },
-  ];
+  private studyLevelsSignal = toSignal(this.dataCatalog.getStudyLevels(), {
+    initialValue: [] as StudyLevelOption[],
+  });
+  private studyYearsSignal = toSignal(this.dataCatalog.getStudyYears(), {
+    initialValue: [] as StudyYearOption[],
+  });
+  private universitiesSignal = toSignal(this.dataCatalog.getUniversities(), {
+    initialValue: [] as string[],
+  });
 
-  studyYears: { value: StudyYear; label: string }[] = [
-    { value: 1, label: '1st year' },
-    { value: 2, label: '2nd year' },
-    { value: 3, label: '3rd year' },
-    { value: 4, label: '4th year' },
-    { value: 5, label: '5th year' },
-  ];
+  get studyLevels(): StudyLevelOption[] {
+    return this.studyLevelsSignal();
+  }
 
-  universities = [
-    'ISIMS – Higher Institute of Computer Science and Multimedia of Sfax',
-    'ENIS – National School of Engineers of Sfax',
-    "ENET'Com – National School of Electronics and Telecommunications of Sfax",
-    'FSS – Faculty of Sciences of Sfax',
-    'ENIT – National Engineering School of Tunis',
-    'ENSI – National School of Computer Science',
-    'INSAT – National Institute of Applied Science and Technology',
-    "SUP'COM – Higher School of Communications of Tunis",
-    'FST – Faculty of Sciences of Tunis',
-    'ISI – Higher Institute of Computer Science (Ariana)',
-    'ESPRIT – Private Higher School of Engineering and Technology',
-    'Tek-Up University',
-    'ISSAT Gafsa – Higher Institute of Applied Sciences and Technology of Gafsa',
-    'ISSAT Sousse – Higher Institute of Applied Sciences and Technology of Sousse',
-    'ENISo – National School of Engineers of Sousse',
-    'ENIM – National School of Engineers of Monastir',
-    'ISIMM – Higher Institute of Computer Science and Mathematics of Monastir',
-    'ENIG – National School of Engineers of Gabès',
-    'ISIMG – Higher Institute of Computer Science and Multimedia of Gabès',
-  ];
+  get studyYears(): StudyYearOption[] {
+    return this.studyYearsSignal();
+  }
+
+  get universities(): string[] {
+    return this.universitiesSignal();
+  }
 
   // Custom dropdown state for the university field
   universityOpen = signal(false);
@@ -68,9 +60,10 @@ export class ProfilePage {
 
   filteredUniversities = computed(() => {
     const query = this.universityQuery().trim().toLowerCase();
+    const list = this.universitiesSignal();
     return query
-      ? this.universities.filter((u) => u.toLowerCase().includes(query))
-      : this.universities;
+      ? list.filter((u) => u.toLowerCase().includes(query))
+      : list;
   });
 
   form = this.fb.nonNullable.group({
@@ -127,17 +120,18 @@ export class ProfilePage {
   }
 
   save(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
-    this.profileService.updateProfile({
-      ...this.profile(),
-      ...this.form.getRawValue(),
-    } as UserProfile);
-
-    setTimeout(() => this.saved.set(false), 3000);
+  if (this.form.invalid) {
+    this.form.markAllAsTouched();
+    return;
   }
+
+  this.profileService.updateProfile({
+    ...this.profile(),
+    ...this.form.getRawValue(),
+  } as UserProfile);
+
+  this.router.navigate(['/dashboard']);
+}
   updatePhoto(photo: string | null): void {
     const current = this.profile();
     if (!current) return;

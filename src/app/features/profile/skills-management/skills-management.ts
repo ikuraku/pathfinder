@@ -1,9 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { SkillService } from '../../../core/services/skill.service';
+import { DataCatalogService } from '../../../core/services/data-catalog.service';
+import { QuizQuestion } from '../../../core/models/quiz.model';
 import { CatalogSkill, Skill, SkillCategory, SkillLevel } from '../../../core/models/skill.model';
-import { SKILL_CATALOG } from '../../../core/data/skill-catalog';
-import { SKILL_QUIZZES } from '../../../core/data/skill-quizzes';
 import { SkillLogo } from '../../../shared/components/skill-logo/skill-logo';
 import { SkillTestDialog, TestOutcome } from '../skill-test-dialog/skill-test-dialog';
 
@@ -14,9 +14,15 @@ import { SkillTestDialog, TestOutcome } from '../skill-test-dialog/skill-test-di
 })
 export class SkillsManagement {
   private skillService = inject(SkillService);
+  private dataCatalog = inject(DataCatalogService);
 
   skills = toSignal(this.skillService.skills$, { initialValue: [] as Skill[] });
-  catalog = SKILL_CATALOG;
+  catalog = toSignal(this.dataCatalog.getSkillCatalog(), {
+    initialValue: [] as CatalogSkill[],
+  });
+  quizzes = toSignal(this.dataCatalog.getSkillQuizzes(), {
+    initialValue: {} as Record<string, QuizQuestion[]>,
+  });
 
   query = signal('');
   category = signal<'all' | SkillCategory>('all');
@@ -44,7 +50,7 @@ export class SkillsManagement {
   filtered = computed(() => {
     const query = this.query().trim().toLowerCase();
     const category = this.category();
-    return this.catalog.filter(
+    return this.catalog().filter(
       (c) =>
         (category === 'all' || c.category === category) &&
         (!query || c.name.toLowerCase().includes(query)),
@@ -59,7 +65,7 @@ export class SkillsManagement {
   );
 
   hasQuiz(skill: CatalogSkill): boolean {
-    return !!SKILL_QUIZZES[skill.id];
+    return !!this.quizzes()[skill.id];
   }
 
   ownedSkill(skill: CatalogSkill): Skill | undefined {
@@ -67,9 +73,10 @@ export class SkillsManagement {
   }
 
   private findCatalog(skill: Skill): CatalogSkill | undefined {
+    const catalog = this.catalog();
     return (
-      this.catalog.find((c) => c.id === skill.catalogId) ??
-      this.catalog.find((c) => c.name.toLowerCase() === skill.name.toLowerCase())
+      catalog.find((c) => c.id === skill.catalogId) ??
+      catalog.find((c) => c.name.toLowerCase() === skill.name.toLowerCase())
     );
   }
 
@@ -122,7 +129,7 @@ export class SkillsManagement {
     }
     this.customError.set('');
 
-    const inCatalog = this.catalog.find((c) => c.name.toLowerCase() === name.toLowerCase());
+    const inCatalog = this.catalog().find((c) => c.name.toLowerCase() === name.toLowerCase());
     this.selected.set(
       inCatalog ?? {
         id: 'custom-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),

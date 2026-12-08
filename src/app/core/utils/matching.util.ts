@@ -5,8 +5,7 @@ import { GapStatus } from '../models/skill-gap.model';
 import { MatchResult } from '../models/match-result.model';
 import { SkillGap } from '../models/skill-gap.model';
 
-import { Skill } from '../models/skill.model';
-import { SKILL_CATALOG } from '../data/skill-catalog';
+import { CatalogSkill, Skill } from '../models/skill.model';
 import { EscoMatch } from '../models/esco-match';
 
 import { INTEREST_KEYWORDS, containsWord } from './opportunity.util';
@@ -88,10 +87,10 @@ export function escoToSelection(m: EscoMatch): CareerSelection {
   };
 }
 // Identifiant fiable d'une compétence utilisateur (pas juste le libellé)
-export function resolveSkillId(skill: Skill): string {
+export function resolveSkillId(skill: Skill, catalog: CatalogSkill[] = []): string {
   return (
     skill.catalogId ??
-    SKILL_CATALOG.find((c) => c.name.toLowerCase() === skill.name.toLowerCase())?.id ??
+    catalog.find((c) => c.name.toLowerCase() === skill.name.toLowerCase())?.id ??
     skill.name.toLowerCase()
   );
 }
@@ -100,8 +99,9 @@ export function computeCareerMatch(
   career: Career,
   skills: Skill[],
   interests: string[],
+  catalog: CatalogSkill[] = [],
 ): MatchResult {
-  const levels = new Map(skills.map((s) => [resolveSkillId(s), s.level as number]));
+  const levels = new Map(skills.map((s) => [resolveSkillId(s, catalog), s.level as number]));
 
   const gaps: SkillGap[] = career.requiredSkills.map((req) => {
     const current = levels.get(req.skillId) ?? 0;
@@ -135,9 +135,10 @@ export function rankCareers(
   careers: Career[],
   skills: Skill[],
   interests: string[],
+  catalog: CatalogSkill[] = [],
 ): MatchResult[] {
   return careers
-    .map((c) => computeCareerMatch(c, skills, interests))
+    .map((c) => computeCareerMatch(c, skills, interests, catalog))
     .sort((a, b) => b.score - a.score);
 }
 

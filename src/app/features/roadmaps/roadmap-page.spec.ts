@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { CareerSelectionService } from '../../core/services/career-selection.service';
+import { DataCatalogService } from '../../core/services/data-catalog.service';
 import { LearningResourcesService, SkillResourcesBundle } from '../../core/services/learning-resources.service';
 import { CareerService } from '../../core/services/career.service';
 import { RoadmapPage } from './roadmap-page';
@@ -49,6 +50,26 @@ describe('RoadmapPage', () => {
           useValue: {
             getEscoForCareer: vi.fn(() => of(null)),
             getOccupation: vi.fn(() => of(null)),
+          },
+        },
+        {
+          provide: DataCatalogService,
+          useValue: {
+            getCareers: vi.fn(() =>
+              of([
+                {
+                  id: 'backend-developer',
+                  title: 'Backend Developer',
+                  emoji: '⚙️',
+                  domain: 'Web Development',
+                  description: 'Builds APIs',
+                  requiredSkills: [],
+                },
+              ]),
+            ),
+            getSkillCatalog: vi.fn(() =>
+              of([{ id: 'java', name: 'Java', category: 'technical', logo: 'java' }]),
+            ),
           },
         },
       ],

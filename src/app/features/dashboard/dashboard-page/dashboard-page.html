@@ -1,148 +1,245 @@
-<div class="grid grid-cols-1 gap-3 xl:grid-cols-3">
+<div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
 
-  <!-- Bannière -->
-  <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-pf-blue-light to-sky-100 p-5 xl:col-span-2">
+  <!-- ✨ Bannière avec effet aurora animé -->
+  <section class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-pf-blue-light via-sky-100 to-purple-100 p-6 xl:col-span-2 shadow-lg shadow-pf-blue/10 transition-all duration-500 hover:shadow-2xl hover:shadow-pf-blue/20">
+    <!-- Blobs animés en arrière-plan -->
+    <div class="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-pf-blue/20 blur-3xl animate-pulse"></div>
+    <div class="pointer-events-none absolute -bottom-16 left-1/3 size-48 rounded-full bg-purple-300/30 blur-3xl animate-pulse [animation-delay:1s]"></div>
+
     <div class="relative z-10 max-w-sm">
-      <h1 class="text-2xl font-bold">Hello {{ userName() }} ! 👋</h1>
-      <p class="mt-1 text-sm text-pf-text/80">
+      <h1 class="text-2xl font-bold bg-gradient-to-r from-pf-blue-dark via-pf-blue to-purple-600 bg-clip-text text-transparent">
+        Hello {{ userName() }} ! <span class="inline-block animate-[wave_1.5s_ease-in-out_infinite]">👋</span>
+      </h1>
+      <p class="mt-2 text-sm text-pf-text/80 leading-relaxed">
         Let's explore your potential and build a successful career together.
       </p>
-      <a routerLink="/profile"
-         class="mt-3 inline-flex items-center gap-2 rounded-full bg-pf-blue px-4 py-2 text-sm font-semibold text-white shadow hover:bg-pf-blue-dark">
-        Explore My Career Paths →
+      <a [routerLink]="hasProfile() ? '/careers' : '/profile'"
+         class="group/btn mt-4 inline-flex items-center gap-2 rounded-full bg-pf-blue px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-pf-blue/40 transition-all duration-300 hover:-translate-y-0.5 hover:bg-pf-blue-dark hover:shadow-lg hover:shadow-pf-blue/50 active:translate-y-0">
+        {{ hasProfile() ? 'Explore My Career Paths' : 'Complete My Profile' }}
+        <span class="transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
       </a>
     </div>
     <img src="hero.png" alt=""
-         class="absolute inset-y-0 right-0 hidden h-full object-cover md:block"
+         class="absolute inset-y-0 right-0 hidden h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 md:block"
          style="mask-image: linear-gradient(to right, transparent, black 30%); -webkit-mask-image: linear-gradient(to right, transparent, black 30%);" />
   </section>
 
-  <!-- Profile match -->
-  <section class="rounded-2xl bg-white p-4 shadow-sm">
+  <!-- 🎯 Profile match avec anneau animé -->
+  <section class="group relative overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-100 transition-all duration-300 hover:shadow-xl hover:ring-pf-blue/20 hover:-translate-y-1">
     <h2 class="flex items-center gap-2 text-base font-bold">
-      <span class="text-pf-orange"><app-icon name="target" /></span> Your Profile Match
+      <span class="text-pf-orange transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110">
+        <app-icon name="target" />
+      </span>
+      Your Profile Match
     </h2>
-    <div class="mt-2 flex items-center gap-4">
+    <div class="mt-3 flex items-center gap-4">
       <div class="relative size-24 shrink-0">
+        @if (profileMatch() > 0) {
+          <div class="absolute inset-0 animate-ping rounded-full bg-pf-green/10 [animation-duration:2.5s]"></div>
+        }
         <svg viewBox="0 0 100 100" class="size-full -rotate-90">
           <circle cx="50" cy="50" r="45" fill="none" stroke="#e5ecf6" stroke-width="8" />
-          <circle cx="50" cy="50" r="45" fill="none" stroke="#3aa743" stroke-width="8"
-                  stroke-linecap="round" [attr.stroke-dasharray]="dash(profileMatch)" />
+          <circle cx="50" cy="50" r="45" fill="none"
+                  [attr.stroke]="matchSummary().stroke" stroke-width="8"
+                  stroke-linecap="round"
+                  [attr.stroke-dasharray]="dash(profileMatch())"
+                  class="transition-all duration-1000 ease-out" />
         </svg>
-        <span class="absolute inset-0 flex items-center justify-center text-xl font-bold">{{ profileMatch }}%</span>
+        <span class="absolute inset-0 flex items-center justify-center text-xl font-bold"
+              [class]="matchSummary().colorClass">
+          {{ profileMatch() }}%
+        </span>
       </div>
       <div>
-        <p class="font-bold">Excellent match !</p>
-        <p class="text-xs text-pf-muted">Your profile aligns well with many career paths.</p>
+        <p class="font-bold flex items-center gap-1">
+          {{ matchSummary().title }}
+          @if (profileMatch() >= 75) {
+            <span class="text-pf-green">✦</span>
+          }
+        </p>
+        <p class="text-xs text-pf-muted leading-relaxed">{{ matchSummary().subtitle }}</p>
       </div>
     </div>
   </section>
 
-  <!-- Skills overview -->
-  <section class="rounded-2xl bg-white p-4 shadow-sm">
-    <h2 class="flex items-center gap-2 text-base font-bold">
-      <span class="text-pf-blue"><app-icon name="chart" /></span> Your Skills Overview
-    </h2>
-    <div class="mt-1 flex items-center gap-2">
-      <svg viewBox="-20 0 240 200" class="h-36 w-1/2">
-        @for (r of [0.33, 0.66, 1]; track r) {
-          <polygon [attr.points]="radarPolygon(r)" fill="none" stroke="#dbe3f0" />
-        }
-        <polygon [attr.points]="radarPolygon(1, true)" fill="#1d5fd1" fill-opacity="0.15"
-                 stroke="#1d5fd1" stroke-width="2" />
-        @for (s of skills; track s.name; let i = $index) {
-          <text [attr.x]="radarLabel(i).x" [attr.y]="radarLabel(i).y"
-                text-anchor="middle" font-size="10" fill="#1f2a44">{{ s.name }}</text>
-        }
-      </svg>
-      <ul class="flex-1 space-y-1.5 text-xs">
-        @for (s of skills; track s.name) {
-          <li class="flex items-center justify-between gap-2">
-            <span class="flex items-center gap-2">
-              <span class="size-2 rounded-full" [style.background]="s.color"></span>{{ s.name }}
-            </span>
-            <span class="font-semibold">{{ s.value }}%</span>
-          </li>
-        }
-      </ul>
+  <!-- 📊 Skills overview avec radar -->
+  <section class="group rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-100 transition-all duration-300 hover:shadow-xl hover:ring-pf-blue/20 hover:-translate-y-1">
+    <div class="flex items-center justify-between">
+      <h2 class="flex items-center gap-2 text-base font-bold">
+        <span class="text-pf-blue transition-transform duration-500 group-hover:scale-110">
+          <app-icon name="chart" />
+        </span>
+        Your Skills Overview
+      </h2>
+      <a routerLink="/skills" class="text-xs font-semibold text-pf-blue hover:underline">Manage →</a>
     </div>
+
+    @if (skills().length === 0) {
+      <div class="mt-4 rounded-2xl border border-dashed border-slate-200 p-5 text-center">
+        <p class="text-xs text-pf-muted">You haven't added any skills yet.</p>
+        <a routerLink="/skills" class="mt-2 inline-block text-xs font-semibold text-pf-blue hover:underline">
+          Add skills &amp; take tests →
+        </a>
+      </div>
+    } @else {
+      <div class="mt-2 flex items-center gap-2">
+        @if (skills().length >= 3) {
+          <svg viewBox="-20 0 240 200" class="h-36 w-1/2 transition-transform duration-500 group-hover:scale-105">
+            @for (r of [0.33, 0.66, 1]; track r) {
+              <polygon [attr.points]="radarPolygon(r)" fill="none" stroke="#dbe3f0" />
+            }
+            <polygon [attr.points]="radarPolygon(1, true)" fill="#1d5fd1" fill-opacity="0.15"
+                     stroke="#1d5fd1" stroke-width="2"
+                     class="transition-all duration-700" />
+            @for (s of skills(); track s.name; let i = $index) {
+              <text [attr.x]="radarLabel(i).x" [attr.y]="radarLabel(i).y"
+                    text-anchor="middle" font-size="10" fill="#1f2a44">{{ s.name }}</text>
+            }
+          </svg>
+        }
+        <ul class="flex-1 space-y-2 text-xs">
+          @for (s of skills(); track s.name) {
+            <li class="flex items-center justify-between gap-2 rounded-lg px-2 py-1 transition-colors duration-200 hover:bg-pf-bg">
+              <span class="flex items-center gap-2 truncate">
+                <span class="size-2 shrink-0 rounded-full shadow-sm" [style.background]="s.color"></span>
+                <span class="truncate">{{ s.name }}</span>
+              </span>
+              <span class="font-semibold">{{ s.value }}%</span>
+            </li>
+          }
+        </ul>
+      </div>
+      @if (skills().length < 3) {
+        <p class="mt-2 text-[11px] text-pf-muted">Add at least 3 skills to display the radar chart.</p>
+      }
+    }
   </section>
 
-  <!-- Recommended careers -->
-  <section class="rounded-2xl bg-white p-4 shadow-sm">
+  <!-- 💼 Recommended careers -->
+  <section class="group rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-100 transition-all duration-300 hover:shadow-xl hover:ring-pf-blue/20 hover:-translate-y-1">
     <div class="flex items-center justify-between">
       <h2 class="text-base font-bold">Recommended Careers</h2>
-      <span class="text-xs font-semibold text-pf-blue">See all →</span>
+      <a routerLink="/careers" class="group/link text-xs font-semibold text-pf-blue inline-flex items-center gap-1 cursor-pointer transition-all hover:gap-2">
+        See all <span class="transition-transform group-hover/link:translate-x-0.5">→</span>
+      </a>
     </div>
-    <div class="mt-2 space-y-2">
-      @for (c of careers; track c.title) {
-        <div class="flex items-center gap-3 rounded-xl bg-pf-bg p-2">
-          <div class="flex size-10 shrink-0 items-center justify-center rounded-xl [&_svg]:size-5" [class]="c.bg">
-            <app-icon [name]="c.icon" />
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <p class="truncate text-sm font-bold">{{ c.title }}</p>
-              <span class="rounded-full px-2 py-0.5 text-[10px] font-bold" [class]="c.badge">{{ c.score }}%</span>
+    @if (careers().length === 0) {
+      <div class="mt-4 rounded-2xl border border-dashed border-slate-200 p-5 text-center text-xs text-pf-muted">
+        Loading career recommendations...
+      </div>
+    } @else {
+      <div class="mt-3 space-y-2">
+        @for (c of careers(); track c.id) {
+          <a routerLink="/careers"
+             class="group/item flex items-center gap-3 rounded-2xl bg-pf-bg p-2.5 cursor-pointer transition-all duration-300 hover:bg-gradient-to-r hover:from-pf-blue/5 hover:to-transparent hover:translate-x-1 hover:shadow-sm">
+            <div class="flex size-10 shrink-0 items-center justify-center rounded-xl text-lg transition-transform duration-300 group-hover/item:scale-110 group-hover/item:rotate-3" [class]="c.bg">
+              {{ c.emoji }}
             </div>
-            <p class="truncate text-[11px] text-pf-muted">{{ c.label }} · {{ c.tags }}</p>
-          </div>
-        </div>
-      }
-    </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="truncate text-sm font-bold">{{ c.title }}</p>
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-bold transition-transform duration-300 group-hover/item:scale-110" [class]="c.badge">{{ c.score }}%</span>
+              </div>
+              <p class="truncate text-[11px] text-pf-muted">{{ c.label }} · {{ c.tags }}</p>
+            </div>
+          </a>
+        }
+      </div>
+    }
   </section>
 
-  <!-- Roadmap -->
-  <section class="rounded-2xl bg-white p-4 shadow-sm">
+  <!-- 🗺️ Roadmap avec timeline animée -->
+  <section class="group flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-100 transition-all duration-300 hover:shadow-xl hover:ring-pf-blue/20 hover:-translate-y-1">
     <h2 class="flex items-center gap-2 text-base font-bold">
-      <span class="text-pf-blue"><app-icon name="map" /></span> Your Roadmap
-    </h2>
-    <ol class="mt-2 space-y-2">
-      @for (step of roadmap; track step.title) {
-        <li class="flex items-center gap-3">
-          <span class="flex size-4 shrink-0 items-center justify-center rounded-full border-[3px]"
-                [class.border-pf-green]="step.state === 'done'"
-                [class.border-pf-blue]="step.state === 'current'"
-                [class.border-slate-300]="step.state === 'locked'"></span>
-          <div class="flex-1 leading-tight">
-            <p class="text-sm font-semibold">{{ step.title }}</p>
-            <p class="text-xs text-pf-muted">{{ step.sub }}</p>
-          </div>
-          @if (step.state === 'done') {
-            <span class="flex size-5 items-center justify-center rounded-full bg-pf-green text-[10px] text-white">✓</span>
-          }
-        </li>
+      <span class="text-pf-blue transition-transform duration-500 group-hover:rotate-6">
+        <app-icon name="map" />
+      </span>
+      Your Roadmap
+      @if (activeRoadmap(); as rm) {
+        <span class="ml-auto truncate text-xs font-semibold text-pf-blue">{{ rm.careerName }}</span>
       }
-    </ol>
-    <button class="mt-3 w-full rounded-full bg-pf-blue py-2 text-sm font-semibold text-white hover:bg-pf-blue-dark">
-      View Full Roadmap →
-    </button>
+    </h2>
+
+    @if (activeRoadmap(); as rm) {
+      @if (roadmapSteps().length === 0) {
+        <p class="mt-4 flex-1 text-xs text-pf-muted">
+          All required skills for <b>{{ rm.careerName }}</b> are already mastered!
+        </p>
+      } @else {
+        <ol class="relative mt-3 flex-1 space-y-3 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-pf-green before:via-pf-blue before:to-slate-200">
+          @for (step of roadmapSteps(); track step.title) {
+            <li class="group/step relative flex items-center gap-3 pl-1 transition-all duration-300 hover:translate-x-1">
+              <span class="relative z-10 flex size-4 shrink-0 items-center justify-center rounded-full border-[3px] bg-white transition-all duration-300 group-hover/step:scale-125"
+                    [class.border-pf-green]="step.state === 'done'"
+                    [class.border-pf-blue]="step.state === 'current'"
+                    [class.border-slate-300]="step.state === 'locked'"
+                    [class.animate-pulse]="step.state === 'current'"></span>
+              <div class="flex-1 leading-tight">
+                <p class="text-sm font-semibold">{{ step.title }}</p>
+                <p class="text-xs text-pf-muted">{{ step.sub }}</p>
+              </div>
+              @if (step.state === 'done') {
+                <span class="flex size-5 items-center justify-center rounded-full bg-pf-green text-[10px] text-white shadow-sm shadow-pf-green/40 animate-[pop_0.4s_ease-out]">✓</span>
+              }
+            </li>
+          }
+        </ol>
+      }
+      <a [routerLink]="['/roadmaps', rm.id]"
+         class="group/btn mt-4 block w-full rounded-full bg-gradient-to-r from-pf-blue to-pf-blue-dark py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-pf-blue/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-pf-blue/50 active:translate-y-0">
+        View Full Roadmap
+        <span class="inline-block transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
+      </a>
+    } @else {
+      <div class="mt-4 flex-1 rounded-2xl border border-dashed border-slate-200 p-5 text-center">
+        <p class="text-xs text-pf-muted">No career roadmap generated yet.</p>
+        <p class="mt-1 text-[11px] text-pf-muted">Pick a career in Career Explorer to generate your learning path.</p>
+      </div>
+      <a routerLink="/careers"
+         class="group/btn mt-4 block w-full rounded-full bg-gradient-to-r from-pf-blue to-pf-blue-dark py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-pf-blue/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-pf-blue/50 active:translate-y-0">
+        Choose a Career
+        <span class="inline-block transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
+      </a>
+    }
   </section>
 
-  <!-- Progress -->
-  <section class="rounded-2xl bg-white p-4 shadow-sm">
-    <div class="flex items-center justify-between">
-      <h2 class="flex items-center gap-2 text-base font-bold"><span>🏆</span> Your Progress</h2>
-      <span class="text-xs font-semibold text-pf-blue">View Details →</span>
+  <!-- 🏆 Progress avec confettis subtils -->
+  <section class="group relative overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-100 transition-all duration-300 hover:shadow-xl hover:ring-pf-orange/20 hover:-translate-y-1">
+    <div class="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-gradient-to-br from-pf-orange/10 to-transparent blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+    <div class="flex items-center justify-between relative">
+      <h2 class="flex items-center gap-2 text-base font-bold">
+        <span class="inline-block transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">🏆</span>
+        Your Progress
+      </h2>
+      <a [routerLink]="activeRoadmap() ? '/progress' : '/roadmaps'" class="text-xs font-semibold text-pf-blue cursor-pointer hover:underline">View Details →</a>
     </div>
-    <div class="mt-2 flex items-center gap-4">
+    <div class="mt-3 flex items-center gap-4 relative">
       <div class="relative size-24 shrink-0">
         <svg viewBox="0 0 100 100" class="size-full -rotate-90">
+          <defs>
+            <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3aa743" />
+              <stop offset="100%" stop-color="#1d5fd1" />
+            </linearGradient>
+          </defs>
           <circle cx="50" cy="50" r="45" fill="none" stroke="#dbeafe" stroke-width="10" />
-          <circle cx="50" cy="50" r="45" fill="none" stroke="#3aa743" stroke-width="10"
-                  stroke-linecap="round" [attr.stroke-dasharray]="dash(progress)" />
+          <circle cx="50" cy="50" r="45" fill="none" stroke="url(#progressGrad)" stroke-width="10"
+                  stroke-linecap="round"
+                  [attr.stroke-dasharray]="dash(progress())"
+                  class="transition-all duration-1000 ease-out" />
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center leading-tight">
-          <span class="text-xl font-bold">{{ progress }}%</span>
-          <span class="text-[10px] text-pf-muted">Overall Progress</span>
+          <span class="text-xl font-bold bg-gradient-to-r from-pf-green to-pf-blue bg-clip-text text-transparent">{{ progress() }}%</span>
+          <span class="text-[10px] text-pf-muted">{{ progressCaption() }}</span>
         </div>
       </div>
       <ul class="space-y-1.5 text-xs">
-        @for (item of checklist; track item.label) {
-          <li class="flex items-center gap-2">
-            <span class="flex size-4 items-center justify-center rounded-full border-2 text-[9px] text-white"
+        @for (item of checklist(); track item.label) {
+          <li class="flex items-center gap-2 rounded-lg px-1 py-0.5 transition-colors hover:bg-pf-bg">
+            <span class="flex size-4 items-center justify-center rounded-full border-2 text-[9px] text-white transition-all duration-300"
                   [class.bg-pf-green]="item.done" [class.border-pf-green]="item.done"
-                  [class.border-pf-blue]="item.current" [class.border-slate-300]="!item.done && !item.current">
+                  [class.border-pf-blue]="item.current" [class.animate-pulse]="item.current"
+                  [class.border-slate-300]="!item.done && !item.current">
               @if (item.done) { ✓ }
             </span>
             {{ item.label }}
@@ -152,29 +249,65 @@
     </div>
   </section>
 
-  <!-- Skill gap -->
-  <section class="rounded-2xl bg-white p-4 shadow-sm">
-    <h2 class="flex items-center gap-2 text-base font-bold">
-      <span class="text-pf-blue"><app-icon name="chart" /></span> Skill Gap Analysis
-    </h2>
-    <p class="mt-1 text-xs">Missing skills for your target career : <b>AI Engineer</b></p>
-    <div class="mt-3 space-y-2.5">
-      @for (g of gaps; track g.name) {
-        <div class="flex items-center gap-3 text-xs">
-          <span class="w-24 shrink-0">{{ g.name }}</span>
-          <div class="h-2 flex-1 rounded-full bg-slate-200">
-            <div class="h-2 rounded-full" [class]="g.color" [style.width.%]="g.value"></div>
-          </div>
-          <span class="w-9 text-right font-semibold">{{ g.value }}%</span>
+  <!-- 📈 Skill gap avec barres animées -->
+  <section class="group rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-100 transition-all duration-300 hover:shadow-xl hover:ring-pf-blue/20 hover:-translate-y-1">
+    <div class="flex items-center justify-between">
+      <h2 class="flex items-center gap-2 text-base font-bold">
+        <span class="text-pf-blue transition-transform duration-500 group-hover:scale-110">
+          <app-icon name="chart" />
+        </span>
+        Skill Gap Analysis
+      </h2>
+      <a routerLink="/skill-gap" class="text-xs font-semibold text-pf-blue hover:underline">Details →</a>
+    </div>
+
+    @if (targetCareerName(); as careerTitle) {
+      <p class="mt-1 text-xs">
+        Skills to improve for <b class="bg-gradient-to-r from-pf-blue to-purple-600 bg-clip-text text-transparent">{{ careerTitle }}</b>
+      </p>
+      @if (gaps().length === 0) {
+        <p class="mt-4 rounded-xl bg-pf-green-light p-3 text-xs font-medium text-pf-green">
+          🎉 You have mastered all tracked requirements for {{ careerTitle }}!
+        </p>
+      } @else {
+        <div class="mt-4 space-y-3">
+          @for (g of gaps(); track g.name) {
+            <div class="group/gap flex items-center gap-3 text-xs">
+              <span class="w-28 shrink-0 truncate font-medium transition-colors group-hover/gap:text-pf-blue">{{ g.name }}</span>
+              <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
+                <div class="h-2 rounded-full transition-all duration-1000 ease-out group-hover/gap:brightness-110" [class]="g.color" [style.width.%]="g.value"></div>
+              </div>
+              <span class="w-9 text-right font-semibold tabular-nums">{{ g.value }}%</span>
+            </div>
+          }
         </div>
       }
-    </div>
+    } @else {
+      <p class="mt-4 text-xs text-pf-muted">
+        Add skills or choose a career in Career Explorer to inspect your skill gaps.
+      </p>
+    }
   </section>
 
-  <!-- Citation -->
-  <section class="min-h-32 overflow-hidden rounded-2xl bg-white shadow-sm">
+  <!-- 💬 Citation avec overlay animé -->
+  <section class="group relative min-h-32 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-100 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 z-10"></div>
     <img src="quote.png" alt="The future belongs to those who believe in the beauty of their dreams."
-         class="size-full object-cover" />
+         class="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
   </section>
 
 </div>
+
+<!-- Keyframes personnalisées à ajouter dans styles.css -->
+<style>
+  @keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(20deg); }
+    75% { transform: rotate(-10deg); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+</style>

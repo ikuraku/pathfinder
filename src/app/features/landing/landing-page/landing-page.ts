@@ -1,8 +1,10 @@
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { Component, HostListener, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { SKILL_CATALOG } from '../../../core/data/skill-catalog';
-import { SKILL_QUIZZES } from '../../../core/data/skill-quizzes';
+import { QuizQuestion } from '../../../core/models/quiz.model';
+import { CatalogSkill } from '../../../core/models/skill.model';
+import { DataCatalogService } from '../../../core/services/data-catalog.service';
 import { Icon } from '../../../shared/components/icon/icon';
 import { Reveal } from '../../../shared/directives/reveal';
 
@@ -20,6 +22,14 @@ const CONTACT = {
 })
 export class LandingPage {
   private fb = inject(FormBuilder);
+  private dataCatalog = inject(DataCatalogService);
+
+  private skillCatalog = toSignal(this.dataCatalog.getSkillCatalog(), {
+    initialValue: [] as CatalogSkill[],
+  });
+  private skillQuizzes = toSignal(this.dataCatalog.getSkillQuizzes(), {
+    initialValue: {} as Record<string, QuizQuestion[]>,
+  });
 
   contact = CONTACT;
   year = new Date().getFullYear();
@@ -35,23 +45,31 @@ export class LandingPage {
     { id: 'contact', label: 'Contact' },
   ];
 
-  // Statistics computed from the real data of the app
-  stats = [
-    { value: `${SKILL_CATALOG.length}+`, label: 'Skills with logos' },
-    { value: `${Object.keys(SKILL_QUIZZES).length}`, label: 'Skill tests (QCM)' },
-    {
-      value: `${Object.values(SKILL_QUIZZES).reduce((sum, list) => sum + list.length, 0)}`,
-      label: 'Test questions',
-    },
-  ];
+  // Statistics computed from the real data loaded from json-server
+  private statsComputed = computed(() => {
+    const catalog = this.skillCatalog();
+    const quizzes = this.skillQuizzes();
+    return [
+      { value: `${catalog.length}+`, label: 'Skills with logos' },
+      { value: `${Object.keys(quizzes).length}`, label: 'Skill tests (QCM)' },
+      {
+        value: `${Object.values(quizzes).reduce((sum, list) => sum + list.length, 0)}`,
+        label: 'Test questions',
+      },
+    ];
+  });
 
-  services: {
+  get stats() {
+    return this.statsComputed();
+  }
+
+  private servicesComputed = computed<{
     icon: string;
     title: string;
     text: string;
     link?: string;
     color: string;
-  }[] = [
+  }[]>(() => [
       {
         icon: 'user',
         title: 'Smart Profile',
@@ -62,7 +80,7 @@ export class LandingPage {
       {
         icon: 'grid',
         title: 'Skills & Level Tests',
-        text: `Choose among ${SKILL_CATALOG.length}+ skills and take a 10-question test to get a verified level.`,
+        text: `Choose among ${this.skillCatalog().length}+ skills and take a 10-question test to get a verified level.`,
         link: '/skills',
         color: 'bg-pf-green-light text-pf-green',
       },
@@ -92,7 +110,11 @@ export class LandingPage {
         text: 'Follow a step-by-step plan with resources, goals and progress tracking.',
         color: 'bg-pf-green-light text-pf-green',
       },
-    ];
+    ]);
+
+  get services() {
+    return this.servicesComputed();
+  }
 
   steps = [
     {

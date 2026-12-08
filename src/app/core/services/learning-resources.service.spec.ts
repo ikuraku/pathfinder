@@ -104,7 +104,7 @@ describe('LearningResourcesService', () => {
     );
     escoQual.flush({ _embedded: { results: [] } });
 
-    const officialCerts = httpMock.expectOne('/data/official-certifications.json');
+    const officialCerts = httpMock.expectOne('http://localhost:3000/officialCertifications');
     officialCerts.flush([
       {
         id: 'cert-python-pcep',
@@ -161,7 +161,7 @@ describe('LearningResourcesService', () => {
     httpMock
       .expectOne((req) => req.url.includes('ec.europa.eu/esco/api/search') && req.params.get('type') === 'qualification')
       .flush({ _embedded: { results: [] } });
-    httpMock.expectOne('/data/official-certifications.json').flush([]);
+    httpMock.expectOne('http://localhost:3000/officialCertifications').flush([]);
 
     const bundle = await promise;
     expect(bundle.lessons).toEqual([]);

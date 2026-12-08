@@ -3,8 +3,8 @@ import { Injectable, inject } from '@angular/core';
 import {
   Observable, catchError, filter, from, map, mergeMap, of, shareReplay, switchMap, toArray,
 } from 'rxjs';
-import { CAREER_CATALOG } from '../data/career-catalog';
 import { Career } from '../models/career.model';
+import { DataCatalogService } from './data-catalog.service';
 
 import { stripHtml } from '../utils/opportunity.util';
 
@@ -58,11 +58,12 @@ interface EscoSkillRaw {
 @Injectable({ providedIn: 'root' })
 export class CareerService {
   private http = inject(HttpClient);
+  private dataCatalog = inject(DataCatalogService);
   private occupations = new Map<string, Observable<EscoOccupation | null>>();
   private skillsCache = new Map<string, Observable<EscoSkillDetail | null>>();
 
   getCareers(): Observable<Career[]> {
-    return of(CAREER_CATALOG);
+    return this.dataCatalog.getCareers();
   }
 
   // Recherche de métiers dans ESCO

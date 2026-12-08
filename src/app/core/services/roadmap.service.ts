@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import {
   Observable,
+  forkJoin,
   from,
   map,
   mergeMap,
@@ -8,7 +9,6 @@ import {
   switchMap,
   toArray,
 } from 'rxjs';
-import { CAREER_CATALOG } from '../data/career-catalog';
 import { CareerSelection } from '../models/career-selection.model';
 import {
   ResourceCategory,
@@ -16,9 +16,10 @@ import {
   RoadmapSkill,
 } from '../models/roadmap.model';
 import { SkillGap } from '../models/skill-gap.model';
-import { Skill } from '../models/skill.model';
+import { CatalogSkill, Skill } from '../models/skill.model';
 import { resolveSkillId } from '../utils/matching.util';
 import { CareerService, EscoOccupation } from './career.service';
+import { DataCatalogService } from './data-catalog.service';
 import { LearningResourcesService, SkillResourcesBundle } from './learning-resources.service';
 import { ProgressService } from './progress.service';
 import { SkillService } from './skill.service';
@@ -33,6 +34,7 @@ export class RoadmapService {
   private storage = inject(StorageService);
   private progressService = inject(ProgressService);
   private careerService = inject(CareerService);
+  private dataCatalog = inject(DataCatalogService);
   private skillService = inject(SkillService);
   private learningResources = inject(LearningResourcesService);
 
@@ -141,84 +143,93 @@ export class RoadmapService {
     selection: CareerSelection,
     forceRefresh = false,
   ): Observable<Roadmap> {
-    const catalogCareer = CAREER_CATALOG.find((c) => c.id === selection.careerId);
     const existing = this.getRoadmapByCareerId(selection.careerId);
 
-    const escoOccupation$: Observable<EscoOccupation | null> = catalogCareer
-      ? this.careerService.getEscoForCareer(catalogCareer)
-      : selection.careerId.startsWith('http')
-        ? this.careerService.getOccupation(selection.careerId)
-        : of(null);
+    return forkJoin({
+      careers: this.dataCatalog.getCareers(),
+      skillCatalog: this.dataCatalog.getSkillCatalog(),
+    }).pipe(
+      switchMap(({ careers, skillCatalog }) => {
+        const catalogCareer = careers.find((c) => c.id === selection.careerId);
 
-    const { remainingGaps, excludedNames } = this.partitionSkillsByMastery(
-      selection,
-      this.skillService.snapshot,
-    );
+        const escoOccupation$: Observable<EscoOccupation | null> = catalogCareer
+          ? this.careerService.getEscoForCareer(catalogCareer)
+          : selection.careerId.startsWith('http')
+            ? this.careerService.getOccupation(selection.careerId)
+            : of(null);
 
-    return escoOccupation$.pipe(
-      switchMap((escoOcc) => {
-        if (!remainingGaps.length) {
-          const emptyRoadmap = this.buildRoadmapObject(
-            selection,
-            catalogCareer?.domain,
-            escoOcc?.description ?? catalogCareer?.description,
-            escoOcc?.uri ?? (selection.careerId.startsWith('http') ? selection.careerId : undefined),
-            excludedNames,
-            [],
-            existing,
-          );
-          this.upsertRoadmap(emptyRoadmap);
-          return of(emptyRoadmap);
-        }
-
-        const careerDomain = catalogCareer?.domain ?? '';
-        const existingSkillsMap = new Map(
-          (existing?.skills ?? []).map((s) => [s.id, s]),
+        const { remainingGaps, excludedNames } = this.partitionSkillsByMastery(
+          selection,
+          this.skillService.snapshot,
+          skillCatalog,
         );
 
-        return from(remainingGaps).pipe(
-          mergeMap((gap) => {
-            const existingSkill = existingSkillsMap.get(gap.skillId);
-            const hasHealthyResources =
-              !!existingSkill?.resourcesLoaded &&
-              !(existingSkill.resourceStatuses ?? []).some((st) => st.status === 'error');
-
-            if (!forceRefresh && existingSkill && hasHealthyResources) {
-              return of(this.syncExistingSkillLevel(existingSkill, gap));
+        return escoOccupation$.pipe(
+          switchMap((escoOcc) => {
+            if (!remainingGaps.length) {
+              const emptyRoadmap = this.buildRoadmapObject(
+                selection,
+                catalogCareer?.domain,
+                escoOcc?.description ?? catalogCareer?.description,
+                escoOcc?.uri ?? (selection.careerId.startsWith('http') ? selection.careerId : undefined),
+                excludedNames,
+                [],
+                existing,
+              );
+              this.upsertRoadmap(emptyRoadmap);
+              return of(emptyRoadmap);
             }
 
-            return this.learningResources
-              .fetchResourcesForSkill(
-                gap.name,
-                selection.careerName,
-                careerDomain,
-                forceRefresh,
-              )
-              .pipe(
-                map((bundle) =>
-                  this.buildRoadmapSkill(gap, bundle, existingSkill),
-                ),
-              );
-          }, 2),
-          toArray(),
-          map((builtSkills) => {
-            // Preserve the original skill order from remainingGaps
-            const orderMap = new Map(remainingGaps.map((g, index) => [g.skillId, index]));
-            const orderedSkills = [...builtSkills].sort(
-              (a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0),
+            const careerDomain = catalogCareer?.domain ?? '';
+            const existingSkillsMap = new Map(
+              (existing?.skills ?? []).map((s) => [s.id, s]),
             );
 
-            const roadmap = this.buildRoadmapObject(
-              selection,
-              careerDomain,
-              escoOcc?.description ?? catalogCareer?.description,
-              escoOcc?.uri ?? (selection.careerId.startsWith('http') ? selection.careerId : undefined),
-              excludedNames,
-              orderedSkills,
-              existing,
+            return from(remainingGaps).pipe(
+              mergeMap((gap) => {
+                const existingSkill = existingSkillsMap.get(gap.skillId);
+                const hasHealthyResources =
+                  !!existingSkill?.resourcesLoaded &&
+                  !(existingSkill.resourceStatuses ?? []).some((st) => st.status === 'error');
+
+                if (!forceRefresh && existingSkill && hasHealthyResources) {
+                  return of(this.syncExistingSkillLevel(existingSkill, gap));
+                }
+
+                return this.learningResources
+                  .fetchResourcesForSkill(
+                    gap.name,
+                    selection.careerName,
+                    careerDomain,
+                    forceRefresh,
+                  )
+                  .pipe(
+                    map((bundle) =>
+                      this.buildRoadmapSkill(gap, bundle, existingSkill),
+                    ),
+                  );
+              }, 2),
+              toArray(),
+              map((builtSkills) => {
+                // Preserve the original skill order from remainingGaps
+                const orderMap = new Map(remainingGaps.map((g, index) => [g.skillId, index]));
+                const orderedSkills = [...builtSkills].sort(
+                  (a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0),
+                );
+
+                const roadmap = this.buildRoadmapObject(
+                  selection,
+                  careerDomain,
+                  escoOcc?.description ?? catalogCareer?.description,
+                  escoOcc?.uri ?? (selection.careerId.startsWith('http') ? selection.careerId : undefined),
+                  excludedNames,
+                  orderedSkills,
+                  existing,
+                );
+                this.upsertRoadmap(roadmap);
+                return roadmap;
+              }),
             );
-            this.upsertRoadmap(roadmap);
-            return roadmap;
           }),
         );
       }),
@@ -337,12 +348,13 @@ export class RoadmapService {
   private partitionSkillsByMastery(
     selection: CareerSelection,
     userSkills: Skill[],
+    skillCatalog: CatalogSkill[] = [],
   ): { remainingGaps: SkillGap[]; excludedNames: string[] } {
     const byId = new Map<string, Skill>();
     const byName = new Map<string, Skill>();
 
     for (const s of userSkills) {
-      byId.set(resolveSkillId(s), s);
+      byId.set(resolveSkillId(s, skillCatalog), s);
       byName.set(s.name.trim().toLowerCase(), s);
     }
 
